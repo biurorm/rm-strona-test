@@ -402,6 +402,14 @@ section.rmz{padding:40px 24px 90px;background:#fff}
  .rmf-karta,.rmz{opacity:1!important;transform:none!important}.rmf-ptaszek{stroke-dashoffset:0}.rmf-callout span::before{height:100%}
  .rmp-pas{opacity:1}.rmp-tasma{animation:none}.rmp-pas{overflow-x:auto}
 }
+
+/* ===== animacja Rafała w "Więcej niż agencja" ===== */
+.rm-about-modern .photo-card{position:relative;background:#0f5a52}
+.rm-about-modern .photo-card video{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 0}
+.rm-about-modern .rma-podpis{position:absolute;left:7%;bottom:12%;width:38%;max-width:170px;height:auto;filter:drop-shadow(0 2px 8px rgba(0,0,0,.45));clip-path:inset(0 100% 0 0);transition:clip-path 1.6s cubic-bezier(.5,0,.3,1) .6s}
+.rmz.gra .rma-podpis{clip-path:inset(0 0 0 0)}
+.rm-about-modern .photo-card:hover img.rma-podpis{transform:none}
+@media (prefers-reduced-motion:reduce){.rm-about-modern .rma-podpis{clip-path:none}}
 </style>
 </head>
 <body>
@@ -753,7 +761,7 @@ section.rmz{padding:40px 24px 90px;background:#fff}
         <div class="grid">
             <div class="photo-wrapper">
                 <div class="photo-card">
-                    <picture><source srcset="https://rmnieruchomosci.pl/wp-content/uploads/2026/09/hf_20260823_130217_e016a512-4f50-4fe6-a0f3-650b88dd422f-scaled.webp " type="image/webp"><img decoding="async" src="https://rmnieruchomosci.pl/wp-content/uploads/2026/09/hf_20260823_130217_e016a512-4f50-4fe6-a0f3-650b88dd422f-scaled.jpg" alt="Rafał Lenart - RM Nieruchomości"></picture>
+                    <video class="rma-wideo" muted playsinline loop preload="none" poster="media/rafal-anim-start.webp" data-src="media/rafal-anim-petla.mp4" aria-label="Rafał Lenart, Założyciel biura"></video><img class="rma-podpis" src="media/podpis.png" alt="">
                 </div>
             </div>
 
@@ -1277,18 +1285,7 @@ section.rmz{padding:40px 24px 90px;background:#fff}
   <iframe src="https://sb360.online/yfvkks" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" loading="lazy" allow="fullscreen; accelerometer; gyroscope; xr-spatial-tracking" allowfullscreen title="Panorama 360: gdzie jest Biuro RM Nieruchomości"></iframe>
 </div></div></section>
 
-<!-- ================= ŻYWY RAFAŁ ================= -->
-<section class="rmr" id="rmr">
-  <div class="rmr-karta">
-   <div class="rmr-postac"><video muted playsinline loop preload="none" poster="media/rafal-anim-start.webp" data-src="media/rafal-anim-petla.mp4" aria-hidden="true"></video><img class="rmr-podpis" src="media/podpis.png" alt=""></div>
-   <div class="rmr-tekst">
-    <span class="rms-nad">Porozmawiajmy</span>
-    <h2>Ta strona kończy się numerem telefonu. <span>Odbieram go ja.</span></h2>
-    <p class="rmr-kto"><b>Rafał Lenart</b>Założyciel biura, agent nieruchomości, inwestor</p>
-    <div class="rmr-przyciski"><a class="rmh-glowny" href="tel:+48668169986">Zadzwoń: 668 169 986 <span class="strz">→</span></a><a class="rmr-drugi" href="https://rmnieruchomosci.pl/wycena-nieruchomosci/">Bezpłatna wycena</a></div>
-   </div>
-  </div>
-</section>
+
 
 <div class="makieta-info">Wariant B · wersja testowa</div>
 
@@ -1413,8 +1410,6 @@ W.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(upd)}
 
 /* --- USŁUGI i RAFAŁ: wejście przy każdym pokazaniu, wideo w pętli, pauza poza ekranem --- */
 powtarzaj(D.getElementById('rmu'),function(){D.querySelectorAll('.rmu-karta').forEach(function(k,i){k.style.transitionDelay=(i*0.08)+'s'})});
-var rmr=D.getElementById('rmr'),rv=rmr.querySelector('video');
-powtarzaj(rmr,function(){if(spokoj){return}if(!rv.getAttribute('src')){rv.src=rv.dataset.src}var p=rv.play();if(p){p.catch(function(){})}},function(){rv.pause()});
 
 /* --- KARTY ODWRACANE, OPINIE, SEKCJE 1:1 --- */
 D.querySelectorAll('.rmf').forEach(function(sek){powtarzaj(sek,function(){sek.querySelectorAll('.rmf-karta').forEach(function(k,i){k.style.transitionDelay=(i*0.08)+'s'})},function(){sek.querySelectorAll('.rmf-karta').forEach(function(k){k.setAttribute('aria-expanded','false')})})});
@@ -1422,6 +1417,10 @@ D.querySelectorAll('.rmf-karta').forEach(function(k){k.addEventListener('click',
 powtarzaj(D.getElementById('rmp'));
 D.querySelectorAll('.rmp-karta').forEach(function(k){k.addEventListener('click',function(){k.classList.toggle('otw')})});
 D.querySelectorAll('.rmz').forEach(function(z){powtarzaj(z)});
+
+/* --- animacja Rafała w sekcji agencji: gra tylko na ekranie --- */
+var rav=D.querySelector('.rma-wideo'),raz=rav.parentNode;
+powtarzaj(raz,function(){if(spokoj){return}if(!rav.getAttribute('src')){rav.src=rav.dataset.src}var p=rav.play();if(p){p.catch(function(){})}},function(){rav.pause()});
 })();
 </script>
 </body>
