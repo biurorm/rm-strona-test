@@ -596,6 +596,13 @@ section.rmz{padding:40px 24px 90px;background:#fff}
  .rm-social-premium::before,.rm-social-premium::after,.rm-videos-carousel::before,.rmz-chip,.rm-videos-carousel .rm-v-play,.rmb-oferta{animation:none!important}
 }
 
+
+/* wideo przypięte: przewijanie strony przesuwa filmy w bok */
+.rm-videos-carousel.rmv-pin{padding-top:0!important;padding-bottom:0!important;box-sizing:border-box;overflow:clip!important}
+@media (min-width:1024px){.rm-videos-carousel.rmv-pin .rm-v-item{flex:0 0 270px}}
+.rm-videos-carousel.rmv-pin .container{position:sticky;top:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;padding-top:30px;padding-bottom:30px}
+.rm-videos-carousel.rmv-pin .rm-v-slider-viewport{overflow:hidden;scroll-snap-type:none}
+@media (max-width:767px){.rm-videos-carousel.rmv-pin .rm-v-item{flex:0 0 230px}.rm-videos-carousel.rmv-pin .head{margin-bottom:16px}}
 /* Safari: strony karty przełączane widocznością w połowie obrotu (nie ufamy samemu backface-visibility) */
 .rmf .rmf-karta .rmf-tyl{visibility:hidden;transition:visibility 0s .3s}
 .rmf .rmf-karta .rmf-przod{visibility:visible;transition:visibility 0s .3s}
@@ -755,8 +762,8 @@ section.rmz{padding:40px 24px 90px;background:#fff}
   <div class="rmw-tekst">
    <span class="rms-nad">Współpraca z biurami</span>
    <h2>Konkurencja? Siedzimy przy jednym stole.</h2>
-   <p class="rmw-lead">W Elblągu biura zwykle ścigają się, kto pierwszy wystawi ogłoszenie. My zapraszamy je na wspólne śniadania. Kupujący na Twoje mieszkanie może dziś szukać przez inne biuro, więc wolimy, żeby to biuro znało Twoją ofertę.</p>
-   <ul class="rmb-lista"><li style="--i:0">Spotkania biur z Elbląga, które organizujemy od września 2026</li><li style="--i:1">Wspólne transakcje z innymi biurami z miasta</li><li style="--i:2">System MLS: Twoja oferta widoczna dla pośredników z innych biur</li></ul>
+   <p class="rmw-lead">W Elblągu biura zwykle ścigają się, kto pierwszy wystawi ogłoszenie. My siadamy z nimi do jednego stołu przy wspólnych śniadaniach. Kupujący na Twoje mieszkanie może dziś szukać przez inne biuro, więc wolimy, żeby to biuro znało Twoją ofertę.</p>
+   <ul class="rmb-lista"><li style="--i:0">Regularne spotkania biur nieruchomości z Elbląga</li><li style="--i:1">Wspólne transakcje z innymi biurami z miasta</li><li style="--i:2">Twoja oferta trafia także do pośredników z innych biur</li></ul>
   </div>
  </div>
 </section>
@@ -1727,12 +1734,18 @@ U.forEach(function(k){k.addEventListener('pointermove',function(e){if(e.pointerT
  k.addEventListener('pointerleave',function(){k._m=false;k.style.setProperty('--px',0)})});
 ruchy.push(function(){U.forEach(function(k){if(k._m){return}if(!widoczny(k)){return}var r=k.getBoundingClientRect(),c=(r.top+r.height/2-innerHeight/2)/innerHeight;k.style.setProperty('--py',kl(c*.9,-.5,.5).toFixed(3))})})})();
 
-/* wideo: fala 3D przy przewijaniu */
-(function(){var sek=D.querySelector('.rm-videos-carousel');if(!sek){return}var V=[].slice.call(sek.querySelectorAll('.rm-v-item')),vp=sek.querySelector('.rm-v-slider-viewport');if(spokoj){return}
-function upd(){if(!widoczny(sek)){return}var r=sek.getBoundingClientRect(),c=(r.top+r.height/2-innerHeight/2)/innerHeight,vr=vp.getBoundingClientRect(),sr=vr.left+vr.width/2;
- V.forEach(function(v){var q=v.getBoundingClientRect(),d=kl((q.left+q.width/2-sr)/(vr.width/2),-1.3,1.3);v.style.setProperty('--vy',(-d*16).toFixed(2)+'deg');v.style.setProperty('--vx',kl(c*26,-10,18).toFixed(2)+'deg')})}
-ruchy.push(upd);vp.addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});
-var wr=sek.closest('.rmz');powtarzaj(sek.querySelector('.rm-v-slider-wrapper'),function(){setTimeout(function(){V.forEach(function(v){v.style.transitionDelay='0s'})},1600)},function(){V.forEach(function(v){v.style.transitionDelay=''})});
+/* wideo: przypięta sekcja, kółko myszy przesuwa filmy w bok (jak oferty), fala 3D */
+(function(){var sek=D.querySelector('.rm-videos-carousel');if(!sek){return}var V=[].slice.call(sek.querySelectorAll('.rm-v-item')),vp=sek.querySelector('.rm-v-slider-viewport'),box=sek.querySelector('.container')||vp.parentNode;if(spokoj){return}
+sek.classList.add('rmv-pin');var trasa=0;
+function wymiar(){vp.scrollLeft=0;trasa=Math.max(0,vp.scrollWidth-vp.clientWidth);sek.style.height=Math.round(innerHeight+trasa*(telefon?1.3:3.2)+60)+'px'}
+wymiar();addEventListener('resize',wymiar);addEventListener('load',wymiar);
+function upd(){if(!widoczny(sek)){return}var r=sek.getBoundingClientRect(),dl=r.height-innerHeight,f=dl>0?kl(-r.top/dl,0,1):0;vp.scrollLeft=f*trasa;
+ var br=box.getBoundingClientRect(),c=(br.top+br.height/2-innerHeight/2)/innerHeight,vr=vp.getBoundingClientRect(),sr=vr.left+vr.width/2;
+ V.forEach(function(v){var q=v.getBoundingClientRect(),d=kl((q.left+q.width/2-sr)/(vr.width/2),-1.3,1.3);v.style.setProperty('--vy',(-d*18).toFixed(2)+'deg');v.style.setProperty('--vx',kl(c*26,-10,18).toFixed(2)+'deg')})}
+ruchy.push(upd);
+sek.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();W.scrollBy(0,e.deltaX*1.5)}},{passive:false});
+W.scrollVideos=function(k){var st=(sek.offsetHeight-innerHeight)/Math.max(1,V.length-(telefon?1:4));W.scrollBy({top:k*st,behavior:'smooth'})};
+powtarzaj(sek.querySelector('.rm-v-slider-wrapper'),function(){setTimeout(function(){V.forEach(function(v){v.style.transitionDelay='0s'})},1600)},function(){V.forEach(function(v){v.style.transitionDelay=''})});
 upd()})();
 
 /* panorama: ekran kładzie się płasko, gdy jest na środku ekranu */
