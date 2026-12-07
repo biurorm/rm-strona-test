@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RM Nieruchomości · test nowej strony głównej (hero + sukcesy)</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* ===== RM 3D: wspólne, później do WPCode > stopka ===== */
+:root{--rm-ciemna:#0b2e23;--rm-zielen:#0F3B2E;--rm-jasna:#9FD3B8;--rm-mieta:#9FE8D4;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#10241c;background:#f4f7f5;overflow-x:hidden}
+.makieta-pasek{background:var(--rm-ciemna);color:#fff;font-size:13px;padding:8px 18px;display:flex;justify-content:space-between;gap:12px}
+.makieta-pasek b{font-weight:700}
+.makieta-info{position:fixed;right:10px;bottom:10px;z-index:99;background:#fff;color:#0b2e23;font:600 11px Inter;padding:6px 10px;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+
+/* ===== HERO ===== */
+.rmh{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:flex-start;overflow:hidden;padding:100px 18px 96px;perspective:1400px;isolation:isolate;color:#fff}
+.rmh-wideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.06)}
+.rmh::before{content:"";position:absolute;inset:0;z-index:-1;background:
+ radial-gradient(ellipse at 50% 55%,rgba(11,46,35,.10) 0%,rgba(11,46,35,.38) 60%,rgba(6,26,20,.70) 100%),
+ linear-gradient(180deg,rgba(6,26,20,.55) 0%,rgba(6,26,20,0) 25%,rgba(6,26,20,0) 75%,rgba(6,26,20,.7) 100%)}
+.rmh-nav{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:22px 28px;font:700 12px Inter;letter-spacing:1.6px;text-transform:uppercase;z-index:3}
+.rmh-nav .logo{font:700 18px 'Clash Display',sans-serif;letter-spacing:.5px;text-transform:none}
+.rmh-nav nav{display:flex;gap:30px;opacity:.92}
+.rmh-scena{transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1);width:100%;max-width:900px;margin-left:6vw;margin-right:auto}
+.rmh-szyba{position:relative;transform-style:preserve-3d;background:linear-gradient(135deg,rgba(15,59,46,.62),rgba(6,26,20,.42));backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);border:1px solid rgba(159,211,184,.22);border-radius:26px;padding:42px 44px 40px;box-shadow:0 40px 90px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+.rmh-szyba::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--gx,30%) var(--gy,20%),rgba(255,255,255,.14),transparent 45%)}
+.rmh-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.12);font:800 11px Inter;letter-spacing:1.5px;text-transform:uppercase;transform:translateZ(30px)}
+.rmh-badge i{width:8px;height:8px;border-radius:50%;background:var(--rm-mieta);box-shadow:0 0 0 0 rgba(159,232,212,.7);animation:rmpuls 2.2s infinite}
+@keyframes rmpuls{70%{box-shadow:0 0 0 10px rgba(159,232,212,0)}100%{box-shadow:0 0 0 0 rgba(159,232,212,0)}}
+.rmh h1{font-family:'Clash Display',sans-serif;font-weight:700;font-size:clamp(28px,3.9vw,48px);line-height:1.06;margin:20px 0 16px;transform:translateZ(60px)}
+.rmh h1 .linia{display:block;overflow:hidden;padding-bottom:.06em}
+.rmh h1 .linia>span{display:block;transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.rmh h1 .hl{color:var(--rm-jasna)}
+.rmh.gra h1 .linia>span{transform:none}
+.rmh.gra h1 .linia:nth-child(2)>span{transition-delay:.12s}
+.rmh.gra h1 .linia:nth-child(3)>span{transition-delay:.24s}
+.rmh-sub{font-size:16px;line-height:1.6;max-width:680px;margin:0 0 26px;color:rgba(255,255,255,.9);transform:translateZ(40px);opacity:0;transition:opacity .8s .35s}
+.rmh.gra .rmh-sub{opacity:1}
+.rmh-przyciski{display:flex;flex-wrap:wrap;gap:12px;align-items:center;transform:translateZ(70px)}
+.rmh-glowny{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;background:var(--rm-jasna);color:var(--rm-ciemna);text-decoration:none;font:700 16px 'Clash Display',sans-serif;padding:17px 24px;border-radius:14px;box-shadow:0 14px 30px rgba(159,211,184,.28),0 4px 0 #6fae8e;transition:transform .2s,box-shadow .2s}
+.rmh-glowny:hover{transform:translateY(-3px);box-shadow:0 20px 40px rgba(159,211,184,.38),0 6px 0 #6fae8e}
+.rmh-glowny::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:rmblysk 3.6s infinite}
+@keyframes rmblysk{0%,55%{left:-60%}85%,100%{left:130%}}
+.rmh-glowny .strz{transition:transform .2s}.rmh-glowny:hover .strz{transform:translateX(4px)}
+.rmh-drugi{color:#fff;text-decoration:none;font:600 14px Inter;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);transition:background .2s,border-color .2s}
+.rmh-drugi:hover{background:rgba(255,255,255,.14);border-color:var(--rm-jasna)}
+.rmh-kafle{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px;transform-style:preserve-3d}
+.rmh-kafel{position:relative;background:#fff;color:#10241c;border-radius:18px;padding:18px 18px 16px;transform-style:preserve-3d;box-shadow:0 18px 40px rgba(0,0,0,.28);opacity:0;transform:translateZ(0) rotateX(-70deg) translateY(30px);transform-origin:50% 100%;transition:transform .9s cubic-bezier(.2,.9,.25,1.15),opacity .5s}
+.rmh.gra .rmh-kafel{opacity:1;transform:translateZ(90px) rotateX(0)}
+.rmh.gra .rmh-kafel:nth-child(2){transition-delay:.12s}.rmh.gra .rmh-kafel:nth-child(3){transition-delay:.24s}
+.rmh-kafel:hover{transform:translateZ(120px) translateY(-6px)!important}
+.rmh-liczba{font:700 34px 'Clash Display',sans-serif;line-height:1;display:flex;align-items:baseline;gap:6px}
+.rmh-liczba .gw{font-size:15px;color:#e0a800;letter-spacing:1px}
+.rmh-tyt{font:600 14px Inter;margin-top:8px}
+.rmh-opis{font-size:11.5px;color:#6b7c74;margin-top:4px}
+.rmh-dol{position:absolute;bottom:60px;right:34px;display:flex;flex-direction:column;align-items:center;gap:6px;font:600 11px Inter;letter-spacing:2px;text-transform:uppercase;opacity:.75}
+.rmh-dol i{width:22px;height:36px;border:2px solid #fff;border-radius:12px;position:relative}
+.rmh-dol i::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:#fff;animation:rmmysz 1.8s infinite}
+@keyframes rmmysz{60%{transform:translateY(10px);opacity:0}100%{opacity:0}}
+
+/* ===== SUKCESY: pierścień aktów ===== */
+.rms{position:relative;padding:110px 0 90px;background:radial-gradient(ellipse at 50% 0%,#164a3a 0%,var(--rm-ciemna) 55%,#061a14 100%);color:#fff;overflow:hidden}
+.rms-glowa{text-align:center;padding:0 20px;max-width:980px;margin:0 auto}
+.rms-nad{display:inline-block;font:800 11px Inter;letter-spacing:2px;text-transform:uppercase;color:var(--rm-mieta);margin-bottom:14px}
+.rms h2{font-family:'Clash Display',sans-serif;font-size:clamp(30px,4.2vw,50px);line-height:1.08;margin:0}
+.rms h2 .linia{display:block;overflow:hidden}
+.rms h2 .linia>span{display:block;transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.rms.gra h2 .linia>span{transform:none}
+.rms.gra h2 .linia:nth-child(2)>span{transition-delay:.12s}
+.rms-pod{color:rgba(255,255,255,.78);font-size:16px;line-height:1.6;margin:16px auto 0;opacity:0;transition:opacity .8s .3s}
+.rms.gra .rms-pod{opacity:1}
+.rms-kreska{width:0;height:2px;background:var(--rm-mieta);margin:26px auto 0;transition:width 1s .2s}
+.rms.gra .rms-kreska{width:120px}
+.rms-scena{position:relative;height:480px;margin-top:30px;perspective:1500px;perspective-origin:50% -10%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.rms-scena:active{cursor:grabbing}
+.rms-nachyl{position:absolute;left:50%;top:44%;transform-style:preserve-3d;transform:rotateX(58deg) translateY(80px) scale(.7);opacity:0;transition:transform 1.4s cubic-bezier(.2,.8,.2,1),opacity .8s}
+.rms.gra .rms-nachyl{transform:rotateX(-4deg);opacity:1}
+.rms-kolo{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.rms-karta{position:absolute;width:250px;height:310px;left:-125px;top:-155px;border-radius:20px;overflow:hidden;background:#123;box-shadow:0 30px 60px rgba(0,0,0,.45);transform-style:preserve-3d;transition:filter .3s}
+.rms-karta img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transform:translateZ(1px)}
+.rms-karta::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(6,26,20,.85));transform:translateZ(1px)}
+.rms-piecz{position:absolute;left:14px;bottom:14px;z-index:2;display:flex;align-items:center;gap:8px;font:700 12px Inter;letter-spacing:1px;text-transform:uppercase;color:#fff;transform:translateZ(2px)}
+.rms-piecz b{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--rm-mieta);color:var(--rm-ciemna);font-size:14px}
+.rms-cien{position:absolute;left:50%;top:78%;width:620px;height:80px;margin-left:-310px;border-radius:50%;background:radial-gradient(ellipse,rgba(159,232,212,.18),transparent 70%);filter:blur(6px)}
+.rms-podpis{text-align:center;font:500 13px Inter;color:rgba(255,255,255,.6);margin-top:8px;padding:0 20px}
+.rms-podpis b{color:#fff}
+.rms-cta{display:flex;justify-content:center;margin-top:28px}
+.rms-cta a{display:inline-flex;align-items:center;gap:10px;color:var(--rm-ciemna);background:#fff;text-decoration:none;font:700 16px 'Clash Display',sans-serif;padding:16px 26px;border-radius:14px;box-shadow:0 4px 0 var(--rm-jasna);transition:transform .2s}
+.rms-cta a:hover{transform:translateY(-3px)}
+
+/* ===== telefon ===== */
+@media (max-width:767px){
+ .rmh{padding:86px 14px 40px;align-items:flex-end}
+ .rmh-scena{margin-left:0}
+ .rmh-nav{padding:16px}.rmh-nav nav{display:none}
+ .rmh-szyba{padding:26px 20px 22px;border-radius:22px}
+ .rmh h1{font-size:27px}
+ .rmh h1 .linia:first-child::after{content:"";display:block}
+ .rmh h1 .linia,.rmh h1 .linia>span,.rms h2 .linia,.rms h2 .linia>span{display:inline;transform:none!important}
+ .rmh h1,.rms h2{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s}
+ .rmh.gra h1,.rms.gra h2{opacity:1;transform:none}
+ .rms h2{font-size:28px}
+ .rmh-sub{font-size:14.5px;margin-bottom:20px}
+ .rmh-glowny{width:100%;justify-content:center;font-size:16px;padding:16px 18px}
+ .rmh-drugi{flex:1 1 0;text-align:center;font-size:12.5px;padding:11px 8px}
+ .rmh-kafle{gap:8px;margin-top:22px}
+ .rmh-kafel{padding:12px 10px;border-radius:14px}
+ .rmh-liczba{font-size:22px;flex-wrap:wrap;gap:2px}.rmh-liczba .gw{font-size:10px}
+ .rmh-tyt{font-size:11.5px;margin-top:6px}.rmh-opis{display:none}
+ .rmh-dol{display:none}
+ .rms{padding:80px 0 70px}
+ .rms-scena{height:380px}
+ .rms-karta{width:170px;height:220px;left:-85px;top:-110px;border-radius:16px}
+ .rms-piecz{font-size:10px;left:10px;bottom:10px}.rms-piecz b{width:22px;height:22px;font-size:12px}
+ .rms-cien{width:340px;margin-left:-170px}
+}
+@media (prefers-reduced-motion:reduce){
+ .rmh h1 .linia>span,.rms h2 .linia>span{transform:none!important;transition:none!important}
+ .rmh-sub,.rms-pod{opacity:1!important;transition:none!important}
+ .rmh-kafel{opacity:1!important;transform:none!important;transition:none!important}
+ .rms-nachyl{opacity:1!important;transform:rotateX(-6deg)!important;transition:none!important}
+ .rmh-glowny::after,.rmh-badge i,.rmh-dol i::after{animation:none}
+ .rms-kreska{width:120px!important}
+ .rmh h1,.rms h2{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="makieta-pasek"><span><b>Biuro RM Nieruchomości</b> · Szarych Szeregów 2c, 82-300 Elbląg</span><span>668 169 986</span></div>
+
+<!-- ================= HERO ================= -->
+<section class="rmh" id="rmh">
+  <video class="rmh-wideo" muted playsinline loop preload="metadata" poster="media/hero-dron-desktop.jpg"
+    data-desktop="media/hero-dron-desktop.mp4" data-mobile="media/hero-dron-mobile.mp4"
+    data-poster-mobile="media/hero-dron-mobile.jpg" aria-hidden="true"></video>
+  <div class="rmh-nav"><span class="logo">RM Nieruchomości</span>
+    <nav><span>Nieruchomości</span><span>O nas</span><span>Wycena</span><span>Kredyty</span><span>Kontakt</span></nav></div>
+
+  <div class="rmh-scena" id="rmhScena">
+    <div class="rmh-szyba" id="rmhSzyba">
+      <div class="rmh-badge"><i></i>Biuro RM Nieruchomości · Elbląg i okolice</div>
+      <h1>
+        <span class="linia"><span class="hl">89% ofert sprzedajemy w cenie wyjściowej.</span></span>
+        <span class="linia"><span>Sprzedaj mieszkanie w Elblągu</span></span>
+        <span class="linia"><span>lub okolicach bez obniżek.</span></span>
+      </h1>
+      <p class="rmh-sub">Cenę ustalamy na podstawie prawdziwych transakcji z aktów notarialnych, przygotowujemy nieruchomość, inwestujemy w marketing i prowadzimy cały proces aż do przekazania kluczy.</p>
+      <div class="rmh-przyciski">
+        <a class="rmh-glowny" href="https://rmnieruchomosci.pl/wycena-nieruchomosci/">Sprawdź, ile jest warte Twoje mieszkanie <span class="strz">→</span></a>
+        <a class="rmh-drugi" href="https://rmnieruchomosci.pl/partnerzy/#kalkulator">Rata i zdolność kredytowa</a>
+        <a class="rmh-drugi" href="https://rmnieruchomosci.pl/co-oferujemy/">Jak sprzedajemy</a>
+      </div>
+      <div class="rmh-kafle">
+        <div class="rmh-kafel"><div class="rmh-liczba"><span data-licz="100" data-po="+">100+</span></div><div class="rmh-tyt">przeprowadzonych transakcji</div><div class="rmh-opis">sprzedaż, kupno, wynajem</div></div>
+        <div class="rmh-kafel"><div class="rmh-liczba"><span data-licz="34" data-po=" dni">34 dni</span></div><div class="rmh-tyt">średnio do umowy przedwstępnej</div><div class="rmh-opis">na ofertach prowadzonych na wyłączność</div></div>
+        <div class="rmh-kafel"><div class="rmh-liczba"><span data-licz="5" data-ulamek="1">5,0</span><span class="gw">★★★★★</span></div><div class="rmh-tyt">średnia ocena klientów</div><div class="rmh-opis">63 opinie Google</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="rmh-dol"><i></i>Przewiń</div>
+</section>
+
+<!-- ================= SUKCESY ================= -->
+<section class="rms" id="rms">
+  <div class="rms-glowa">
+    <span class="rms-nad">Sukcesy naszych klientów</span>
+    <h2><span class="linia"><span>Każde zdjęcie to podpisany akt</span></span><span class="linia"><span>i klucze w nowych rękach.</span></span></h2>
+    <p class="rms-pod">Nie pokazujemy wizualizacji. To nasi klienci u notariusza, w dniu, w którym sprzedaż stała się faktem.</p>
+    <div class="rms-kreska"></div>
+  </div>
+  <div class="rms-scena" id="rmsScena" aria-label="Zdjęcia klientów po podpisaniu aktu notarialnego, przeciągnij, aby obrócić">
+    <div class="rms-cien"></div>
+    <div class="rms-nachyl"><div class="rms-kolo" id="rmsKolo"></div></div>
+  </div>
+  <p class="rms-podpis"><b>Przeciągnij</b>, żeby obrócić</p>
+  <div class="rms-cta"><a href="https://rmnieruchomosci.pl/wycena-nieruchomosci/">Chcę być na kolejnym zdjęciu <span>→</span></a></div>
+</section>
+
+<div class="makieta-info">Wersja testowa · nie jest na stronie</div>
+
+<script>
+(function(){
+var D=document,W=window;
+var spokoj=W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var telefon=W.matchMedia('(max-width: 767px)').matches;
+
+/* --- animacje przy każdym wejściu na ekran (także w górę) --- */
+function powtarzaj(el,naWejscie,naWyjscie){
+  if(!('IntersectionObserver' in W)){el.classList.add('gra');if(naWejscie){naWejscie()}return}
+  new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){if(e.intersectionRatio>=0.25){if(!el.classList.contains('gra')){el.classList.add('gra');if(naWejscie){naWejscie()}}}}
+    else{el.classList.remove('gra');if(naWyjscie){naWyjscie()}}
+  })},{threshold:[0,0.25]}).observe(el)
+}
+
+/* --- liczniki od zera --- */
+function licz(){
+  D.querySelectorAll('[data-licz]').forEach(function(s){
+    var cel=+s.dataset.licz,po=s.dataset.po||'',ul=s.dataset.ulamek,t0=null,czas=1400;
+    if(spokoj){return}
+    function krok(t){if(!t0){t0=t}var p=Math.min(1,(t-t0)/czas),e=1-Math.pow(1-p,3),v=cel*e;
+      s.textContent=(ul?v.toFixed(1).replace('.',','):Math.round(v))+po;
+      if(p<1){requestAnimationFrame(krok)}}
+    s.textContent=(ul?'0,0':'0')+po;setTimeout(function(){requestAnimationFrame(krok)},350);
+  })
+}
+
+/* --- HERO: wideo w pętli, pauza poza ekranem --- */
+var hero=D.getElementById('rmh'),v=hero.querySelector('video');
+if(telefon){v.poster=v.dataset.posterMobile}
+if(!spokoj){
+  v.src=telefon?v.dataset.mobile:v.dataset.desktop;
+  var gp=v.play();if(gp){gp.catch(function(){})}
+}
+powtarzaj(hero,function(){licz();if(!spokoj){var p=v.play();if(p){p.catch(function(){})}}},function(){v.pause()});
+
+/* --- HERO: szyba pochyla się za kursorem --- */
+var scena=D.getElementById('rmhScena'),szyba=D.getElementById('rmhSzyba');
+if(!spokoj){if(!telefon){
+  hero.addEventListener('mousemove',function(e){
+    var r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    scena.style.transform='rotateY('+(x*9)+'deg) rotateX('+(-y*7)+'deg)';
+    szyba.style.setProperty('--gx',(x+.5)*100+'%');szyba.style.setProperty('--gy',(y+.5)*100+'%');
+  });
+  hero.addEventListener('mouseleave',function(){scena.style.transform=''});
+}else{
+  var t1=0;(function plyw(){t1+=0.012;scena.style.transform='rotateX('+(Math.sin(t1)*2)+'deg) rotateY('+(Math.cos(t1*0.8)*3)+'deg)';requestAnimationFrame(plyw)})();
+}}
+
+/* --- SUKCESY: pierścień zdjęć z aktów --- */
+var zdj=[
+ 'https://rmnieruchomosci.pl/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-14-at-12.02.16-2.jpeg',
+ 'https://rmnieruchomosci.pl/wp-content/uploads/2026/03/373e3be3-bb2a-41f7-a49f-ef77046356e3-scaled.jpg',
+ 'https://rmnieruchomosci.pl/wp-content/uploads/2026/05/622b4bd2-cbfb-4cc5-923d-d7310c34ae67-scaled.jpg',
+ 'https://rmnieruchomosci.pl/wp-content/uploads/2026/04/9d08d711-0e18-420a-bd66-e711004ba430-scaled.jpg',
+ 'https://rmnieruchomosci.pl/wp-content/uploads/2026/05/00ca6553-783d-47be-8548-18e1c2f95997-scaled.jpg',
+ 'https://rmnieruchomosci.pl/wp-content/uploads/2026/03/333.jpg',
+ 'https://rmnieruchomosci.pl/wp-content/uploads/2026/03/WhatsApp-Image-2026-02-24-at-15.31.56.jpg',
+ 'https://rmnieruchomosci.pl/wp-content/uploads/2026/03/335129364_887316422561879_6959441102661798528_n.jpg'
+];
+var kolo=D.getElementById('rmsKolo'),n=zdj.length,szer=telefon?170:250,odst=telefon?18:34;
+var R=Math.round((szer/2)/Math.tan(Math.PI/n)+odst),karty=[];
+zdj.forEach(function(src,i){
+  var k=D.createElement('div');k.className='rms-karta';
+  k.innerHTML='<img src="'+src+'" alt="Klienci Biura RM Nieruchomości po podpisaniu aktu notarialnego" loading="lazy" decoding="async"><span class="rms-piecz"><b>✓</b>Akt podpisany</span>';
+  k.style.transform='rotateY('+(i*360/n)+'deg) translateZ('+R+'px)';
+  kolo.appendChild(k);karty.push(k);
+});
+var kat=0,pred=spokoj?0:-0.12,predDocel=pred,ciagnie=false,xPop=0,widac=false;
+function rysuj(){
+  kolo.style.transform='translateZ('+(-R*0.35)+'px) rotateY('+kat+'deg)';
+  karty.forEach(function(k,i){
+    var a=((i*360/n+kat)%360+360)%360,b=Math.min(a,360-a),f=Math.max(0,1-b/90);
+    k.style.filter='brightness('+(0.28+0.72*f)+') saturate('+(0.5+0.5*f)+')';
+  });
+}
+function petla(){
+  if(!ciagnie){pred+=(predDocel-pred)*0.04;kat+=pred}
+  rysuj();
+  if(widac){requestAnimationFrame(petla)}
+}
+var sc=D.getElementById('rmsScena');
+function start(e){ciagnie=true;xPop=(e.touches?e.touches[0]:e).clientX}
+function ruch(e){if(!ciagnie){return}var x=(e.touches?e.touches[0]:e).clientX,dx=x-xPop;xPop=x;kat+=dx*0.35;pred=dx*0.35;if(spokoj){rysuj()}}
+function stop(){if(!ciagnie){return}ciagnie=false;if(Math.abs(pred)<0.05){pred=predDocel}}
+sc.addEventListener('mousedown',start);W.addEventListener('mousemove',ruch);W.addEventListener('mouseup',stop);
+sc.addEventListener('touchstart',start,{passive:true});sc.addEventListener('touchmove',ruch,{passive:true});sc.addEventListener('touchend',stop);
+rysuj();
+powtarzaj(D.getElementById('rms'),function(){if(!widac){widac=true;pred=spokoj?0:-2.2;requestAnimationFrame(petla)}},function(){widac=false});
+})();
+</script>
+</body>
+</html>
