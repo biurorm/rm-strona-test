@@ -258,6 +258,95 @@ body{margin:0;font-family:Inter,system-ui,sans-serif;color:#10241c;background:#f
 .rm-menu{display:flex;gap:26px;font:700 12.5px Inter!important;letter-spacing:1.2px;text-transform:uppercase;opacity:.95;margin-left:auto}
 .rm-menu i{font-style:normal;color:var(--rm-jasna);margin-left:6px;font-size:10px}
 @media (max-width:1100px){.rm-menu{display:none}}
+
+/* ===== KARTY ODWRACANE (Dlaczego, Co zyskujesz) ===== */
+.rmf{padding:110px 24px 90px}
+.rmf-jasna{background:#fff;color:#0f172a}
+.rmf-ciemna{background:radial-gradient(ellipse at 50% 0%,#164a3a 0%,#0b2e23 55%,#061a14 100%);color:#fff}
+.rmf-glowa{max-width:860px;margin:0 auto 56px;text-align:center}
+.rmf-glowa h2{font-family:'Clash Display',sans-serif;font-size:clamp(32px,4.6vw,56px);line-height:1.05;letter-spacing:-.02em;margin:0 0 20px}
+.rmf-glowa p{font-size:17px;line-height:1.6;margin:0;color:#64748b}
+.rmf-ciemna .rmf-glowa p{color:rgba(255,255,255,.75)}
+.rmf-siatka{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;perspective:1600px}
+.rmf-karta{all:unset;box-sizing:border-box;display:block;height:230px;cursor:pointer;perspective:1200px;opacity:0;transform:translateY(60px) rotateX(-35deg);transform-origin:50% 100%;transition:opacity .7s,transform .9s cubic-bezier(.2,.9,.25,1.1)}
+.rmf.gra .rmf-karta{opacity:1;transform:none}
+.rmf-srodek{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.3,.4,1)}
+.rmf-karta:hover .rmf-srodek{transform:translateY(-6px) rotateX(4deg)}
+.rmf-karta[aria-expanded="true"] .rmf-srodek{transform:rotateY(180deg)}
+.rmf-przod,.rmf-tyl{position:absolute;inset:0;border-radius:18px;padding:30px 30px 26px;display:flex;flex-direction:column;-webkit-backface-visibility:hidden;backface-visibility:hidden;text-align:left}
+.rmf-tyl{transform:rotateY(180deg) translateZ(1px)}
+.rmf-przod{transform:translateZ(1px)}
+.rmf-jasna .rmf-przod{background:#fff;border:1px solid rgba(15,23,42,.08);box-shadow:0 10px 30px rgba(15,23,42,.05)}
+.rmf-jasna .rmf-karta:hover .rmf-przod{border-color:#0F3B2E;box-shadow:0 30px 60px rgba(15,23,42,.1)}
+.rmf-jasna .rmf-tyl{background:linear-gradient(135deg,#0F3B2E,#061a14);color:#fff;box-shadow:0 30px 60px rgba(15,59,46,.3)}
+.rmf-ciemna .rmf-przod{background:rgba(255,255,255,.06);border:1px solid rgba(159,232,212,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.rmf-ciemna .rmf-karta:hover .rmf-przod{border-color:var(--rm-mieta);background:rgba(255,255,255,.1)}
+.rmf-ciemna .rmf-tyl{background:#fff;color:#0f172a;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.rmf-gora{display:flex;justify-content:space-between;align-items:center;margin-bottom:auto}
+.rmf-lab{font:500 13px 'Clash Display',sans-serif;letter-spacing:.15em;color:#64748b}
+.rmf-ciemna .rmf-lab{color:var(--rm-mieta)}
+.rmf-jasna .rmf-tyl .rmf-lab{color:var(--rm-mieta)}
+.rmf-ciemna .rmf-tyl .rmf-lab{color:#0F3B2E;font:700 17px 'Clash Display',sans-serif;letter-spacing:0}
+.rmf-plus{position:relative;width:22px;height:22px;transition:transform .4s}
+.rmf-plus::before,.rmf-plus::after{content:"";position:absolute;left:50%;top:50%;background:currentColor;transform:translate(-50%,-50%)}
+.rmf-plus::before{width:100%;height:1.5px}.rmf-plus::after{width:1.5px;height:100%}
+.rmf-jasna .rmf-plus{color:#0F3B2E}.rmf-ciemna .rmf-plus{color:var(--rm-mieta)}
+.rmf-karta:hover .rmf-plus{transform:rotate(90deg)}
+.rmf-przod b{font:600 23px/1.2 'Clash Display',sans-serif;letter-spacing:-.02em;margin-top:18px}
+.rmf-przod small{font:500 12px Inter;opacity:.45;margin-top:10px}
+.rmf-opis{font-size:15px;line-height:1.6;margin-top:14px;opacity:.92}
+.rmf-ptaszek{width:30px;height:30px;fill:none;stroke:var(--rm-mieta);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .8s .4s}
+.rmf.gra .rmf-ptaszek{stroke-dashoffset:0}
+.rmf-callout{text-align:center;margin:56px 0 26px}
+.rmf-callout span{display:inline-block;position:relative;padding:12px 28px;font-size:20px;font-weight:500;text-align:left}
+.rmf-callout span::before{content:"";position:absolute;left:0;top:0;width:3px;height:0;background:#0F3B2E;transition:height .8s .3s}
+.rmf.gra .rmf-callout span::before{height:100%}
+.rmf-callout-duzy span{font:600 24px 'Clash Display',sans-serif}
+.rmf-ciemna .rmf-callout span::before{background:var(--rm-mieta)}
+.rmf-cta{text-align:center}
+.rmf-btn{display:inline-flex;align-items:center;gap:12px;padding:19px 38px;background:#0F3B2E;color:#fff;text-decoration:none;border-radius:16px;font-weight:600;font-size:15px;box-shadow:0 10px 25px rgba(15,59,46,.18);transition:transform .25s,box-shadow .25s}
+.rmf-btn:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(15,59,46,.3)}
+.rmf-btn span{transition:transform .2s}.rmf-btn:hover span{transform:translateX(4px)}
+.rmf-btn-jasny{background:var(--rm-jasna);color:#0b2e23;box-shadow:0 4px 0 #6fae8e}
+
+/* ===== OPINIE: dwa pasy w przeciwne strony ===== */
+.rmp{padding:100px 0 110px;background:#f4f7f5;overflow:hidden;color:#0f172a}
+.rmp-nad{color:#1f7a5c!important}
+.rmp .rmf-glowa{margin-bottom:40px;padding:0 20px}
+.rmp-scena{perspective:1400px;display:grid;gap:22px}
+.rmp-pas{overflow:hidden;transform:rotateX(10deg) rotateZ(-1.5deg);opacity:0;transition:opacity .9s}
+.rmp-wstecz{transform:rotateX(10deg) rotateZ(-1.5deg)}
+.rmp.gra .rmp-pas{opacity:1}
+.rmp-tasma{display:flex;gap:20px;width:max-content;animation:rmpjedz 70s linear infinite;align-items:flex-start;padding:16px 0}
+.rmp-wstecz .rmp-tasma{animation-direction:reverse;animation-duration:60s}
+.rmp-scena:hover .rmp-tasma{animation-play-state:paused}
+@keyframes rmpjedz{to{transform:translateX(-50%)}}
+.rmp-karta{margin:0;flex:0 0 360px;background:#fff;border:1px solid #e2ebe6;border-radius:20px;padding:24px 24px 20px;box-shadow:0 14px 34px rgba(11,46,35,.08);cursor:pointer;transition:transform .3s,box-shadow .3s}
+.rmp-karta:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 26px 50px rgba(11,46,35,.15)}
+.rmp-gw{display:flex;justify-content:space-between;color:#f5b301;font-size:17px;letter-spacing:2px}
+.rmp-g{font:700 15px Inter;color:#4285F4;letter-spacing:0}
+.rmp-karta blockquote{margin:14px 0 16px;font-size:15px;line-height:1.6;color:#334155;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.rmp-karta.otw blockquote{-webkit-line-clamp:unset;display:block}
+.rmp-karta figcaption{padding-top:14px;border-top:1px solid #eef2f0;font:700 14px Inter;color:#0b2e23}
+
+/* ===== sekcje 1:1 i panorama: tylko wejście ===== */
+.rmz{opacity:0;transform:translateY(50px) scale(.98);transition:opacity .9s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.rmz.gra{opacity:1;transform:none}
+section.rmz{padding:40px 24px 90px;background:#fff}
+
+@media (max-width:1024px){.rmf-siatka{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:767px){
+ .rmf{padding:76px 16px 64px}.rmf-glowa{margin-bottom:36px}.rmf-glowa h2{font-size:32px}.rmf-glowa p{font-size:15.5px}
+ .rmf-siatka{grid-template-columns:1fr;gap:14px}
+ .rmf-karta{height:200px}.rmf-przod,.rmf-tyl{padding:22px 22px 20px}.rmf-przod b{font-size:21px}.rmf-opis{font-size:14.5px}
+ .rmf-callout span{font-size:17px}.rmf-callout-duzy span{font-size:20px}
+ .rmf-btn{width:100%;justify-content:center;padding:18px 20px}
+ .rmp{padding:70px 0 80px}.rmp-karta{flex-basis:290px;padding:20px}
+}
+@media (prefers-reduced-motion:reduce){
+ .rmf-karta,.rmz{opacity:1!important;transform:none!important}.rmf-ptaszek{stroke-dashoffset:0}.rmf-callout span::before{height:100%}
+ .rmp-pas{opacity:1}.rmp-tasma{animation:none}.rmp-pas{overflow-x:auto}
+}
 </style>
 </head>
 <body>
@@ -296,6 +385,22 @@ body{margin:0;font-family:Inter,system-ui,sans-serif;color:#10241c;background:#f
   <div class="rmh-dol"><i></i>Przewiń</div>
 </section>
 
+<!-- ================= DLACZEGO SPRZEDAŻ BEZ PLANU ================= -->
+<section class="rmf rmf-jasna" id="rmfDlaczego">
+  <div class="rmf-glowa"><h2>Dlaczego sprzedaż bez planu kosztuje czas i pieniądze</h2>
+  <p>Sprzedaż nieruchomości rzadko psuje sam rynek. Częściej psuje ją zła cena, brak strategii, chaos w prezentacjach i błędy, które później kosztują właściciela czas, nerwy i pieniądze.</p></div>
+  <div class="rmf-siatka">
+   <button class="rmf-karta rmf-case" type="button" aria-expanded="false"><span class="rmf-srodek"><span class="rmf-przod"><span class="rmf-gora"><span class="rmf-lab">CASE 01</span><i class="rmf-plus"></i></span><b>Zbyt wysoka lub zbyt niska cena</b><small>Kliknij, aby odwrócić</small></span><span class="rmf-tyl"><span class="rmf-lab">CASE 01</span><span class="rmf-opis">Źle ustawiona cena albo blokuje telefony, albo zostawia pieniądze na stole. Dobra sprzedaż zaczyna się od ceny opartej na danych, a nie na życzeniach.</span></span></span></button>
+   <button class="rmf-karta rmf-case" type="button" aria-expanded="false"><span class="rmf-srodek"><span class="rmf-przod"><span class="rmf-gora"><span class="rmf-lab">CASE 02</span><i class="rmf-plus"></i></span><b>Brak realnej strategii marketingowej</b><small>Kliknij, aby odwrócić</small></span><span class="rmf-tyl"><span class="rmf-lab">CASE 02</span><span class="rmf-opis">Samo ogłoszenie nie wystarczy. Potrzebny jest plan: przygotowanie oferty, kanały dotarcia, jakość materiałów i kontrola reakcji rynku.</span></span></span></button>
+   <button class="rmf-karta rmf-case" type="button" aria-expanded="false"><span class="rmf-srodek"><span class="rmf-przod"><span class="rmf-gora"><span class="rmf-lab">CASE 03</span><i class="rmf-plus"></i></span><b>Błędy w dokumentach</b><small>Kliknij, aby odwrócić</small></span><span class="rmf-tyl"><span class="rmf-lab">CASE 03</span><span class="rmf-opis">Niekompletne dokumenty albo niejasna sytuacja prawna potrafią zatrzymać transakcję w kluczowym momencie i wydłużyć cały proces o tygodnie.</span></span></span></button>
+   <button class="rmf-karta rmf-case" type="button" aria-expanded="false"><span class="rmf-srodek"><span class="rmf-przod"><span class="rmf-gora"><span class="rmf-lab">CASE 04</span><i class="rmf-plus"></i></span><b>Utrata pieniędzy w negocjacjach</b><small>Kliknij, aby odwrócić</small></span><span class="rmf-tyl"><span class="rmf-lab">CASE 04</span><span class="rmf-opis">Negocjacje bez strategii kończą się najczęściej niepotrzebnym oddaniem ceny. Dobrze poprowadzona rozmowa broni wartości nieruchomości.</span></span></span></button>
+   <button class="rmf-karta rmf-case" type="button" aria-expanded="false"><span class="rmf-srodek"><span class="rmf-przod"><span class="rmf-gora"><span class="rmf-lab">CASE 05</span><i class="rmf-plus"></i></span><b>Ograniczony dostęp do kupujących</b><small>Kliknij, aby odwrócić</small></span><span class="rmf-tyl"><span class="rmf-lab">CASE 05</span><span class="rmf-opis">Gdy oferta nie jest odpowiednio przygotowana i promowana, trafia do zbyt małej liczby właściwych osób. To ogranicza szansę na dobrą cenę i szybszą sprzedaż.</span></span></span></button>
+   <button class="rmf-karta rmf-case" type="button" aria-expanded="false"><span class="rmf-srodek"><span class="rmf-przod"><span class="rmf-gora"><span class="rmf-lab">CASE 06</span><i class="rmf-plus"></i></span><b>Sprzedaż ciągnąca się miesiącami</b><small>Kliknij, aby odwrócić</small></span><span class="rmf-tyl"><span class="rmf-lab">CASE 06</span><span class="rmf-opis">Bez planu decyzje podejmuje się za późno. Zamiast optymalizować działania po drodze, właściciel często dopiero po wielu tygodniach widzi, że coś nie działa.</span></span></span></button>
+  </div>
+  <p class="rmf-callout"><span>Większość z tych błędów kosztuje więcej niż prowizja.</span></p>
+  <div class="rmf-cta"><a class="rmf-btn" href="https://rmnieruchomosci.pl/marketing-nieruchomosci/">Sprawdź, jak wygląda sprzedaż z planem <span>→</span></a></div>
+</section>
+
 <!-- ================= OFERTY ================= -->
 <section class="rmo" id="rmo">
   <div class="rmo-glowa"><span class="rms-nad">Oferty</span><h2>Nieruchomości, które teraz prowadzimy.</h2>
@@ -311,6 +416,22 @@ body{margin:0;font-family:Inter,system-ui,sans-serif;color:#10241c;background:#f
     <a class="rmo-karta" href="https://rmnieruchomosci.pl/lokal-wynajem-946m2-1500pln-gen-jaroslawa-dabrowskiego-elblag-warminsko-mazurskie,8/15406/OLW"><div class="rmo-foto"><img src="https://rmnieruchomosci.pl/imgtmpv2/117/056/686/f5ba9a54v1_020fba2b6617243ae945de83e41b8568.jpg?asariApiImg=117056686&amp;size=offer-details&amp;offerId=13059095&amp;override=eyJ3IjoyMDQ4LCJoIjoxMzY1LCJjcm9wIjpmYWxzZSwid2F0ZXJtYXJrIjoxLCJzdGFtcCI6dHJ1ZSwiaW1hZ2VJZCI6MTE3MDU2Njg2LCJvZmZlcklkIjoxMzA1OTA5NX0&amp;sig=c7d9c41bb2ff3755" alt="Lokal · Wynajem, Elbląg, ul. Dąbrowskiego" loading="lazy" decoding="async"><span class="rmo-pin"><img src="media/ikony/round_pushpin.webp" alt="">Elbląg, ul. Dąbrowskiego</span><span class="rmo-typ">Lokal · Wynajem</span></div><div class="rmo-opis"><b>Piętro biurowe 94,6 m², duża sala i 3 gabinety, parking</b><span class="rmo-cena">1 500 zł / mies.<i>→</i></span></div></a>
   </div>
   <div class="rmo-dol"><a href="https://rmnieruchomosci.pl/oferty/">Zobacz wszystkie oferty →</a></div>
+</section>
+
+<!-- ================= CO ZYSKUJESZ ================= -->
+<section class="rmf rmf-ciemna" id="rmfZysk">
+  <div class="rmf-glowa"><h2>Co zyskujesz, współpracując z nami?</h2>
+  <p>Kompletny, zaplanowany proces sprzedaży, od analizy po bezpieczną finalizację.</p></div>
+  <div class="rmf-siatka">
+   <button class="rmf-karta rmf-zysk" type="button" aria-expanded="false"><span class="rmf-srodek"><span class="rmf-przod"><span class="rmf-gora"><span class="rmf-lab"><svg class="rmf-ptaszek" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span><i class="rmf-plus"></i></span><b>Realna wycena oparta na danych</b><small>Kliknij, aby odwrócić</small></span><span class="rmf-tyl"><span class="rmf-lab">Realna wycena oparta na danych</span><span class="rmf-opis">Porównujemy realne transakcje i popyt w Twojej okolicy, żeby ustalić cenę, która sprzedaje, bez zostawiania pieniędzy na stole.</span></span></span></button>
+   <button class="rmf-karta rmf-zysk" type="button" aria-expanded="false"><span class="rmf-srodek"><span class="rmf-przod"><span class="rmf-gora"><span class="rmf-lab"><svg class="rmf-ptaszek" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span><i class="rmf-plus"></i></span><b>Przygotowanie nieruchomości</b><small>Kliknij, aby odwrócić</small></span><span class="rmf-tyl"><span class="rmf-lab">Przygotowanie nieruchomości</span><span class="rmf-opis">Robimy materiał, który sprzedaje: home staging, profesjonalne zdjęcia, wideo, wirtualny spacer 3D, ujęcia z drona czy wykorzystanie narzędzi AI.</span></span></span></button>
+   <button class="rmf-karta rmf-zysk" type="button" aria-expanded="false"><span class="rmf-srodek"><span class="rmf-przod"><span class="rmf-gora"><span class="rmf-lab"><svg class="rmf-ptaszek" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span><i class="rmf-plus"></i></span><b>Strategia marketingowa</b><small>Kliknij, aby odwrócić</small></span><span class="rmf-tyl"><span class="rmf-lab">Strategia marketingowa</span><span class="rmf-opis">Dobieramy kanały i komunikat pod konkretną nieruchomość. Testujemy i optymalizujemy działania na podstawie wyników.</span></span></span></button>
+   <button class="rmf-karta rmf-zysk" type="button" aria-expanded="false"><span class="rmf-srodek"><span class="rmf-przod"><span class="rmf-gora"><span class="rmf-lab"><svg class="rmf-ptaszek" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span><i class="rmf-plus"></i></span><b>Dostęp do bazy klientów</b><small>Kliknij, aby odwrócić</small></span><span class="rmf-tyl"><span class="rmf-lab">Dostęp do bazy klientów</span><span class="rmf-opis">Docieramy nie tylko do portali. Uruchamiamy sieć współpracy między biurami MLS, by maksymalnie zwiększyć liczbę kupujących.</span></span></span></button>
+   <button class="rmf-karta rmf-zysk" type="button" aria-expanded="false"><span class="rmf-srodek"><span class="rmf-przod"><span class="rmf-gora"><span class="rmf-lab"><svg class="rmf-ptaszek" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span><i class="rmf-plus"></i></span><b>Profesjonalne negocjacje</b><small>Kliknij, aby odwrócić</small></span><span class="rmf-tyl"><span class="rmf-lab">Profesjonalne negocjacje</span><span class="rmf-opis">Wykorzystujemy techniki negocjacyjne z ponad 100 zamkniętych transakcji, aby uzyskać dla Ciebie najwyższą możliwą cenę.</span></span></span></button>
+   <button class="rmf-karta rmf-zysk" type="button" aria-expanded="false"><span class="rmf-srodek"><span class="rmf-przod"><span class="rmf-gora"><span class="rmf-lab"><svg class="rmf-ptaszek" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span><i class="rmf-plus"></i></span><b>Bezpieczeństwo prawne</b><small>Kliknij, aby odwrócić</small></span><span class="rmf-tyl"><span class="rmf-lab">Bezpieczeństwo prawne</span><span class="rmf-opis">Sprawdzamy stan prawny, dokumenty i KW. Prowadzimy Cię krok po kroku do bezstresowej finalizacji u notariusza.</span></span></span></button>
+  </div>
+  <p class="rmf-callout rmf-callout-duzy"><span>Sprzedaż to proces. My nim zarządzamy od A do Z.</span></p>
+  <div class="rmf-cta"><a class="rmf-btn rmf-btn-jasny" href="https://rmnieruchomosci.pl/wycena-nieruchomosci/">Zgłoś nieruchomość <span>→</span></a></div>
 </section>
 
 <!-- ================= DOM Z KLOCKÓW ================= -->
@@ -364,6 +485,715 @@ body{margin:0;font-family:Inter,system-ui,sans-serif;color:#10241c;background:#f
   <div class="rms-cta"><a href="https://rmnieruchomosci.pl/wycena-nieruchomosci/">Chcę być na kolejnym zdjęciu <span>→</span></a></div>
 </section>
 
+<!-- ================= WIĘCEJ NIŻ AGENCJA (bez zmian, 1:1 z obecnej strony) ================= -->
+<div class="rmz"><section class="rm-about-modern">
+    <style>
+        /* Import czcionek dla zachowania spójności */
+        @import url('https://api.fontshare.com/v2/css?f[]=clash-display@600,700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap');
+
+        .rm-about-modern {
+            padding: 100px 24px;
+            background: #ffffff;
+            font-family: 'Inter', sans-serif;
+            color: #0f172a;
+            overflow: hidden;
+        }
+
+        .rm-about-modern .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .rm-about-modern .grid {
+            display: grid;
+            grid-template-columns: 420px 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        /* --- STYLIZACJA ZDJĘCIA --- */
+        .rm-about-modern .photo-wrapper {
+            position: relative;
+        }
+
+        .rm-about-modern .photo-card {
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(15, 59, 46, 0.15);
+            aspect-ratio: 4 / 5;
+            background: #f1f5f9;
+        }
+
+        .rm-about-modern img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            /* KLUCZOWA ZMIANA: focus na górną część zdjęcia, żeby nie ucinało głowy */
+            object-position: center 15%; 
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .rm-about-modern .photo-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .rm-about-modern .photo-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, #0F3B2E 0%, transparent 70%);
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        /* --- TREŚĆ --- */
+        .rm-about-modern .kicker {
+            display: inline-block;
+            margin-bottom: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #0F3B2E;
+            padding: 8px 16px;
+            border-radius: 100px;
+            background: rgba(15, 59, 46, 0.05);
+        }
+
+        .rm-about-modern h2 {
+            font-family: 'Clash Display', sans-serif;
+            margin: 0 0 24px 0;
+            font-size: clamp(32px, 4vw, 48px);
+            line-height: 1.1;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .rm-about-modern p {
+            margin: 0 0 20px 0;
+            font-size: 17px;
+            line-height: 1.8;
+            color: #475569;
+        }
+
+        .rm-about-modern .highlight {
+            color: #0F3B2E;
+            font-weight: 700;
+        }
+
+        .rm-about-modern .quote-box {
+            margin: 32px 0;
+            padding: 24px;
+            background: #f8fafc;
+            border-left: 4px solid #0F3B2E;
+            border-radius: 0 16px 16px 0;
+        }
+
+        .rm-about-modern .quote-box blockquote {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 700;
+            color: #0F3B2E;
+            font-style: italic;
+        }
+
+        .rm-about-modern .signature {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .rm-about-modern .signature-line {
+            width: 40px;
+            height: 2px;
+            background: #0F3B2E;
+        }
+
+        .rm-about-modern .name {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .rm-about-modern .role {
+            font-size: 14px;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        .rm-about-modern .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 32px;
+            border-radius: 16px;
+            background: #0F3B2E;
+            color: #ffffff;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(15, 59, 46, 0.2);
+        }
+
+        .rm-about-modern .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(15, 59, 46, 0.3);
+            background: #165341;
+        }
+
+        .rm-about-modern .tags-container {
+            margin-top: 40px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .rm-about-modern .tag {
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 100px;
+            border: 1px solid #e2e8f0;
+            color: #475569;
+            transition: all 0.3s ease;
+        }
+
+        .rm-about-modern .tag:hover {
+            border-color: #0F3B2E;
+            color: #0F3B2E;
+            background: rgba(15, 59, 46, 0.02);
+        }
+
+        @media (max-width: 1024px) {
+            .rm-about-modern .grid {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+            .rm-about-modern .photo-wrapper {
+                max-width: 450px;
+                margin: 0 auto;
+            }
+            .rm-about-modern .signature, .rm-about-modern .tags-container {
+                justify-content: center;
+            }
+            .rm-about-modern .quote-box {
+                text-align: center;
+                border-left: none;
+                border-top: 4px solid #0F3B2E;
+                border-radius: 0 0 16px 16px;
+            }
+        }
+    </style>
+
+    <div class="container">
+        <div class="grid">
+            <div class="photo-wrapper">
+                <div class="photo-card">
+                    <picture><source srcset="https://rmnieruchomosci.pl/wp-content/uploads/2026/09/hf_20260823_130217_e016a512-4f50-4fe6-a0f3-650b88dd422f-scaled.webp " type="image/webp"><img decoding="async" src="https://rmnieruchomosci.pl/wp-content/uploads/2026/09/hf_20260823_130217_e016a512-4f50-4fe6-a0f3-650b88dd422f-scaled.jpg" alt="Rafał Lenart - RM Nieruchomości"></picture>
+                </div>
+            </div>
+
+            <div class="content">
+                <span class="kicker">Standard Premium • Skuteczność • Transparentność</span>
+                <h2>Więcej niż agencja. <br><span style="color: #0F3B2E;">Twój partner w sprzedaży.</span></h2>
+
+                <p>
+                    W RM Nieruchomości wierzymy, że <span class="highlight">sprzedaż domu to coś więcej niż oferta w internecie.</span> 
+                    To złożony proces, którym zarządzamy z chirurgiczną precyzją – od pierwszej analizy potencjału, aż po finalny akt notarialny.
+                </p>
+
+                <p>
+                    Każde zlecenie traktujemy jako unikalny projekt inwestycyjny. Budujemy autorskie strategie cenowe, wdrażamy marketing klasy premium i prowadzimy twarde negocjacje, by <span class="highlight">maksymalizować Twój zysk</span> przy pełnym bezpieczeństwie prawnym.
+                </p>
+
+                <div class="quote-box">
+                    <blockquote>„Sprzedaż nieruchomości nie jest dziełem przypadku. To efekt precyzyjnie wykonanego planu.”</blockquote>
+                </div>
+
+                <div class="signature">
+                    <div class="signature-line"></div>
+                    <div>
+                        <div class="name">Rafał Lenart</div>
+                        <div class="role">Założyciel RM Nieruchomości, agent nieruchomości, inwestor</div>
+                    </div>
+                </div>
+
+                <a class="cta-btn" href="https://rmnieruchomosci.pl/wycena-nieruchomosci/">
+                    Uzyskaj darmową wycenę
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+
+                <div class="tags-container">
+                    <span class="tag">Strategia Inwestycyjna</span>
+                    <span class="tag">Marketing 360°</span>
+                    <span class="tag">Psychologia Negocjacji</span>
+                    <span class="tag">Audyt Prawny</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section></div>
+<!-- ================= SPOŁECZNOŚĆ (bez zmian) ================= -->
+<div class="rmz"><section class="rm-social-premium">
+    <style>
+        /* Import czcionek dla spójności z resztą strony */
+        @import url('https://api.fontshare.com/v2/css?f[]=clash-display@600,700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+
+        .rm-social-premium {
+            padding: 120px 24px;
+            background: #ffffff;
+            font-family: 'Inter', sans-serif;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtelne tło dekoracyjne */
+        .rm-social-premium::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(15, 59, 46, 0.03) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            z-index: 0;
+        }
+
+        .rm-social-premium .container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .rm-social-premium .kicker {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: #0F3B2E;
+            margin-bottom: 16px;
+            opacity: 0.8;
+        }
+
+        .rm-social-premium h3 {
+            font-family: 'Clash Display', sans-serif;
+            font-size: clamp(32px, 5vw, 44px);
+            font-weight: 600;
+            color: #0f172a;
+            margin: 0 0 20px 0;
+            letter-spacing: -0.02em;
+        }
+
+        .rm-social-premium p {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #475569;
+            margin-bottom: 50px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .rm-social-premium .social-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .rm-social-premium .social-card {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 24px;
+            color: #0F3B2E;
+            text-decoration: none;
+            font-size: 28px;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        /* Tooltip z nazwą platformy */
+        .rm-social-premium .social-card::after {
+            content: attr(data-label);
+            position: absolute;
+            bottom: -35px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #0F3B2E;
+            opacity: 0;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .rm-social-premium .social-card:hover {
+            background: #0F3B2E;
+            color: #ffffff;
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(15, 59, 46, 0.2);
+            border-color: #0F3B2E;
+        }
+
+        .rm-social-premium .social-card:hover::after {
+            opacity: 1;
+            bottom: -30px;
+        }
+
+        /* Ikony SVG dla lepszego wyglądu niż czysty tekst */
+        .rm-social-premium svg {
+            width: 32px;
+            height: 32px;
+            fill: currentColor;
+        }
+
+        @media (max-width: 600px) {
+            .rm-social-premium { padding: 80px 20px; }
+            .rm-social-premium .social-card { width: 70px; height: 70px; font-size: 24px; }
+            .rm-social-premium svg { width: 28px; height: 28px; }
+        }
+    </style>
+
+    <div class="container">
+        <span class="kicker">Bądźmy w kontakcie</span>
+        <h3>Dołącz do naszej społeczności</h3>
+        <p>Codzienna dawka wiedzy o rynku, kulisy sprzedaży i najnowsze oferty, zanim trafią na portale.</p>
+
+        <div class="social-grid">
+            <a href="https://facebook.com/BiuroRMElblag" class="social-card" target="_blank" data-label="Facebook" rel="noopener">
+                <svg viewBox="0 0 24 24"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978 1.62 0 3.119.139 3.525.192v4.222h-2.592c-1.881 0-2.203.722-2.203 2.16v1.006h4.696l-.514 3.667h-4.182v7.957H9.101z"></path></svg>
+            </a>
+
+            <a href="https://tiktok.com/@nieruchomoscibezsciemy" class="social-card" target="_blank" data-label="TikTok" rel="noopener">
+                <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.06-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.9-.32-1.98-.23-2.81.33-.85.51-1.44 1.43-1.58 2.41-.16.99.13 2.02.77 2.8.64.84 1.61 1.39 2.66 1.48.98.11 2.01-.15 2.8-.76.77-.57 1.25-1.48 1.35-2.43.04-2.25.03-4.49.03-6.73z"></path></svg>
+            </a>
+
+            <a href="https://youtube.com/@rmnieruchomosci" class="social-card" target="_blank" data-label="YouTube" rel="noopener">
+                <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
+            </a>
+        </div>
+    </div>
+</section></div>
+<!-- ================= EKSPERCKA WIEDZA W 60 SEKUND (bez zmian) ================= -->
+<div class="rmz"><section class="rm-videos-carousel">
+    <style>
+        @import url('https://api.fontshare.com/v2/css?f[]=clash-display@600,700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap');
+
+        .rm-videos-carousel {
+            padding: 100px 24px;
+            background: #ffffff;
+            font-family: 'Inter', sans-serif;
+            color: #0f172a;
+            overflow: hidden;
+        }
+
+        .rm-videos-carousel .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .rm-videos-carousel .head {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .rm-videos-carousel h2 {
+            font-family: 'Clash Display', sans-serif;
+            font-size: clamp(32px, 4vw, 44px);
+            margin: 10px 0;
+            font-weight: 600;
+        }
+
+        .rm-videos-carousel .kicker {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #0F3B2E;
+            padding: 8px 16px;
+            border-radius: 100px;
+            background: rgba(15, 59, 46, 0.05);
+        }
+
+        /* --- CAROUSEL ENGINE --- */
+        .rm-v-slider-wrapper {
+            position: relative;
+            margin: 0 -24px; /* Wyjście poza kontener na mobile */
+            padding: 0 24px;
+        }
+
+        .rm-v-slider-viewport {
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none; /* Firefox */
+            display: flex;
+            gap: 20px;
+            padding-bottom: 30px;
+        }
+
+        .rm-v-slider-viewport::-webkit-scrollbar {
+            display: none; /* Chrome/Safari */
+        }
+
+        .rm-v-item {
+            flex: 0 0 300px; /* Szerokość jednego wideo */
+            scroll-snap-align: center;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.4s ease;
+        }
+
+        @media (min-width: 1024px) {
+            .rm-v-item { flex: 0 0 calc(25% - 15px); } /* 4 wideo w rzędzie */
+            .rm-v-slider-viewport { scroll-snap-type: none; overflow: hidden; }
+        }
+
+        /* --- VIDEO CARD STYLE --- */
+        .rm-v-card {
+            border-radius: 24px;
+            overflow: hidden;
+            background: #0b1220;
+            aspect-ratio: 9 / 16;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border: 1px solid rgba(15,59,46,0.1);
+        }
+
+        .rm-v-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .rm-v-item:hover .rm-v-card img {
+            transform: scale(1.1);
+            opacity: 0.8;
+        }
+
+        .rm-v-play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 20px;
+            border: 1px solid rgba(255,255,255,0.4);
+            transition: all 0.3s ease;
+        }
+
+        .rm-v-item:hover .rm-v-play {
+            background: #0F3B2E;
+            transform: translate(-50%, -50%) scale(1.1);
+            border-color: #0F3B2E;
+        }
+
+        .rm-v-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.9);
+            color: #0F3B2E;
+            padding: 6px 12px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .rm-v-info {
+            padding: 15px 5px;
+        }
+
+        .rm-v-info h4 {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.4;
+            color: #0f172a;
+            /* Obcinanie tekstu do 2 linii */
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* --- CONTROLS --- */
+        .rm-v-nav {
+            display: none;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        @media (min-width: 1024px) {
+            .rm-v-nav { display: flex; }
+        }
+
+        .v-nav-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 1px solid #e2e8f0;
+            background: #fff;
+            color: #0F3B2E;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .v-nav-btn:hover {
+            background: #0F3B2E;
+            color: #fff;
+            border-color: #0F3B2E;
+        }
+
+        .rm-v-footer {
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .rm-v-btn-main {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 32px;
+            background: #0F3B2E;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 16px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .rm-v-btn-main:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(15,59,46,0.25);
+        }
+    </style>
+
+    <div class="container">
+        <div class="head">
+            <span class="kicker">Materiały Wideo</span>
+            <h2>Ekspercka wiedza w 60 sekund</h2>
+        </div>
+
+        <div class="rm-v-slider-wrapper">
+            <div class="rm-v-slider-viewport" id="vSlider">
+                
+                <a class="rm-v-item" href="https://www.tiktok.com/@rmnieruchomosci/video/7680224682917891361" target="_blank" rel="noopener">
+                    <div class="rm-v-card">
+                        <picture><source srcset="https://rmnieruchomosci.pl/wp-content/uploads/2026/11/rm-tiktok-7680224682917891361.webp " type="image/webp"><img decoding="async" src="https://rmnieruchomosci.pl/wp-content/uploads/2026/11/rm-tiktok-7680224682917891361.jpg" alt="Video"></picture>
+                        <div class="rm-v-badge">TikTok</div>
+                        <div class="rm-v-play">▶</div>
+                    </div>
+                    <div class="rm-v-info">
+                        <h4>2 pokoje, 36 m², nowe mieszkanie na Zatorzu, Elbląg</h4>
+                    </div>
+                </a>
+
+                <a class="rm-v-item" href="https://www.tiktok.com/@rmnieruchomosci/video/7709115175311248672" target="_blank" rel="noopener">
+                    <div class="rm-v-card">
+                        <picture><source srcset="https://rmnieruchomosci.pl/wp-content/uploads/2026/11/rm-tiktok-7709115175311248672.webp " type="image/webp"><img decoding="async" src="https://rmnieruchomosci.pl/wp-content/uploads/2026/11/rm-tiktok-7709115175311248672.jpg" alt="Video"></picture>
+                        <div class="rm-v-badge">TikTok</div>
+                        <div class="rm-v-play">▶</div>
+                    </div>
+                    <div class="rm-v-info">
+                        <h4>Kredyt w swoim banku to błąd?</h4>
+                    </div>
+                </a>
+
+                <a class="rm-v-item" href="https://www.tiktok.com/@rmnieruchomosci/video/7702761172856032544" target="_blank" rel="noopener">
+                    <div class="rm-v-card">
+                        <picture><source srcset="https://rmnieruchomosci.pl/wp-content/uploads/2026/11/rm-tiktok-7702761172856032544.webp " type="image/webp"><img decoding="async" src="https://rmnieruchomosci.pl/wp-content/uploads/2026/11/rm-tiktok-7702761172856032544.jpg" alt="Video"></picture>
+                        <div class="rm-v-badge">TikTok</div>
+                        <div class="rm-v-play">▶</div>
+                    </div>
+                    <div class="rm-v-info">
+                        <h4>3 pokoje do remontu, 66,8 m², Elbląg</h4>
+                    </div>
+                </a>
+
+                <a class="rm-v-item" href="https://www.tiktok.com/@nieruchomoscibezsciemy/video/7581801289076460822" target="_blank" rel="noopener">
+                    <div class="rm-v-card">
+                        <picture><source srcset="https://rmnieruchomosci.pl/wp-content/uploads/2026/03/Screenshot_11.webp " type="image/webp"><img decoding="async" src="https://rmnieruchomosci.pl/wp-content/uploads/2026/03/Screenshot_11.jpg" alt="Video"></picture>
+                        <div class="rm-v-badge">TikTok</div>
+                        <div class="rm-v-play">▶</div>
+                    </div>
+                    <div class="rm-v-info">
+                        <h4>Case study #1: Strategia sprzedaży nieruchomości</h4>
+                    </div>
+                </a>
+
+                <a class="rm-v-item" href="https://www.tiktok.com/@rmnieruchomosci/video/7500895304657407254" target="_blank" rel="noopener">
+                    <div class="rm-v-card">
+                        <picture><source srcset="https://rmnieruchomosci.pl/wp-content/uploads/2026/03/Screenshot_12.webp " type="image/webp"><img decoding="async" src="https://rmnieruchomosci.pl/wp-content/uploads/2026/03/Screenshot_12.jpg" alt="Video"></picture>
+                        <div class="rm-v-badge">TikTok</div>
+                        <div class="rm-v-play">▶</div>
+                    </div>
+                    <div class="rm-v-info">
+                        <h4>Detale, które definiują styl! Czerń, która robi WOW</h4>
+                    </div>
+                </a>
+
+            </div>
+
+            <div class="rm-v-nav">
+                <button class="v-nav-btn" onclick="scrollVideos(-1)">❮</button>
+                <button class="v-nav-btn" onclick="scrollVideos(1)">❯</button>
+            </div>
+        </div>
+
+        <div class="rm-v-footer">
+            <a href="https://www.tiktok.com/@rmnieruchomosci" class="rm-v-btn-main" target="_blank" rel="noopener">
+                Zobacz wszystkie wideo na TikToku
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function scrollVideos(direction) {
+            const slider = document.getElementById('vSlider');
+            const scrollAmount = slider.offsetWidth * 0.8;
+            slider.scrollBy({
+                left: direction * scrollAmount,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</section></div>
+
 <!-- ================= WIĘCEJ NIŻ POŚREDNICTWO ================= -->
 <section class="rmu" id="rmu">
   <div class="rmo-glowa rmu-glowa"><span class="rms-nad">Kompleksowa obsługa</span><h2>Więcej niż pośrednictwo</h2></div>
@@ -375,6 +1205,21 @@ body{margin:0;font-family:Inter,system-ui,sans-serif;color:#10241c;background:#f
    <div class="rmu-karta"><div class="rmu-ikona rmu-iskry"><img src="media/ikony/house_with_garden.webp" alt=""><img class="sp" src="media/ikony/sparkles.webp" alt=""></div><h3>Mieszkania „pod klucz”</h3><p>Gotowe do wprowadzenia mieszkania po generalnym remoncie, zaprojektowane z doświadczeniem z ponad 70 naszych projektów inwestycyjnych.</p></div>
   </div>
 </section>
+
+<!-- ================= OPINIE ================= -->
+<section class="rmp" id="rmp">
+  <div class="rmf-glowa"><span class="rms-nad rmp-nad">Opinie klientów</span><h2>5,0 w Google. 63 opinie.</h2><p>Kliknij opinię, żeby przeczytać całość.</p></div>
+  <div class="rmp-scena">
+   <div class="rmp-pas"><div class="rmp-tasma"><figure class="rmp-karta"><div class="rmp-gw">★★★★★<span class="rmp-g">G</span></div><blockquote>Polecam Pana Rafała. Współpraca i kontakt na najwyższym poziomie.</blockquote><figcaption>Sylwester Kurcwald</figcaption></figure><figure class="rmp-karta"><div class="rmp-gw">★★★★★<span class="rmp-g">G</span></div><blockquote>Pan Dawid to profesjonalista. Bardzo szybko sprzedał moją nieruchomość. Polecam!</blockquote><figcaption>Magdalena Stankiewicz</figcaption></figure><figure class="rmp-karta"><div class="rmp-gw">★★★★★<span class="rmp-g">G</span></div><blockquote>Współpraca z Panem Rafałem to czysta przyjemność. Pełen profesjonalizm i dbanie o szczegóły. Lokal wynajął się bardzo szybko. Polecam!</blockquote><figcaption>Sebastian Karaś</figcaption></figure><figure class="rmp-karta"><div class="rmp-gw">★★★★★<span class="rmp-g">G</span></div><blockquote>Polecam współpracę z Rafałem Lenart oraz z całym biurem RM Nieruchomości. Pełen profesjonalizm, wszystko przejrzyście przedstawione, a następnie zrealizowane zgodnie z założeniami.</blockquote><figcaption>Sławomir Wojciechowski</figcaption></figure><figure class="rmp-karta"><div class="rmp-gw">★★★★★<span class="rmp-g">G</span></div><blockquote>Korzystałem kilkukrotnie z usług biura zarówno przy zakupie, jak i sprzedaży nieruchomości i czułem się w pełni zaopiekowany w całym procesie – od przygotowania dokumentów, przez bycie informowanym o prezentacjach i ich efektach, aż do aktów notarialnych oraz pomocy w rozliczeniu podatków.</blockquote><figcaption>Kamil Lipczyński</figcaption></figure><figure class="rmp-karta"><div class="rmp-gw">★★★★★<span class="rmp-g">G</span></div><blockquote>Polecam Pana Rafała. Współpraca i kontakt na najwyższym poziomie.</blockquote><figcaption>Sylwester Kurcwald</figcaption></figure><figure class="rmp-karta"><div class="rmp-gw">★★★★★<span class="rmp-g">G</span></div><blockquote>Pan Dawid to profesjonalista. Bardzo szybko sprzedał moją nieruchomość. Polecam!</blockquote><figcaption>Magdalena Stankiewicz</figcaption></figure><figure class="rmp-karta"><div class="rmp-gw">★★★★★<span class="rmp-g">G</span></div><blockquote>Współpraca z Panem Rafałem to czysta przyjemność. Pełen profesjonalizm i dbanie o szczegóły. Lokal wynajął się bardzo szybko. Polecam!</blockquote><figcaption>Sebastian Karaś</figcaption></figure><figure class="rmp-karta"><div class="rmp-gw">★★★★★<span class="rmp-g">G</span></div><blockquote>Polecam współpracę z Rafałem Lenart oraz z całym biurem RM Nieruchomości. Pełen profesjonalizm, wszystko przejrzyście przedstawione, a następnie zrealizowane zgodnie z założeniami.</blockquote><figcaption>Sławomir Wojciechowski</figcaption></figure><figure class="rmp-karta"><div class="rmp-gw">★★★★★<span class="rmp-g">G</span></div><blockquote>Korzystałem kilkukrotnie z usług biura zarówno przy zakupie, jak i sprzedaży nieruchomości i czułem się w pełni zaopiekowany w całym procesie – od przygotowania dokumentów, przez bycie informowanym o prezentacjach i ich efektach, aż do aktów notarialnych oraz pomocy w rozliczeniu podatków.</blockquote><figcaption>Kamil Lipczyński</figcaption></figure></div></div>
+   <div class="rmp-pas rmp-wstecz"><div class="rmp-tasma"><figure class="rmp-karta"><div class="rmp-gw">★★★★★<span class="rmp-g">G</span></div><blockquote>Współpraca z Panem Rafałem to czysta przyjemność i poczucie, że cały proces jest pod kontrolą. Biuro RM Nieruchomości nie ogranicza się do zwykłego wrzucenia ogłoszenia na portale. Oferta jest przygotowywana kompleksowo od A do Z. Moje mieszkanie otrzymało świetne zdjęcia, ujęcia z drona, rzuty i inne aranżacje wnętrz – było nie do poznania. Przyciągnęło to wielu oglądających klientów z których jeden zdecydował się na zakup. Pan Rafał to pasjonat nieruchomości z ogromną wiedzą budowlaną a także dotyczącą wszelkich procedur urzędowych i sądowych. Bardzo polecam współpracę z tym biurem.</blockquote><figcaption>Marcin Pszenny</figcaption></figure><figure class="rmp-karta"><div class="rmp-gw">★★★★★<span class="rmp-g">G</span></div><blockquote>Serdecznie polecam współpracę z Panem Dawidem. Proces współpracy był rzetelny, sprawny, komunikacja z klientem na super poziomie, zawsze można było się z Nim skontaktować i poradzić w sprawach wątpliwych.</blockquote><figcaption>Hubert Latarski</figcaption></figure><figure class="rmp-karta"><div class="rmp-gw">★★★★★<span class="rmp-g">G</span></div><blockquote>Jesteśmy bardzo zadowoleni super współpraca , polecam z czystym sercem.</blockquote><figcaption>Rafał Karpiak</figcaption></figure><figure class="rmp-karta"><div class="rmp-gw">★★★★★<span class="rmp-g">G</span></div><blockquote>Uzyskałam ogromną pomoc przy sprzedaży mieszkania w Morągu. Po zawarciu umowy, wzrosło zainteresowanie nieruchomością i bardzo szybko znaleźli się nabywcy. Załatwienie wszelkich formalności przebiegło sprawnie i bez żadnych problemów. Pan Dawid odznacza się dużą kulturą, cierpliwością, zaangażowaniem i służy dobrą radą. Wasze biuro było dla mnie ogromnym wsparciem. Bardzo DZIĘKUJĘ.</blockquote><figcaption>Jadwiga Szymkun</figcaption></figure><figure class="rmp-karta"><div class="rmp-gw">★★★★★<span class="rmp-g">G</span></div><blockquote>Współpraca z Panem Rafałem to czysta przyjemność i poczucie, że cały proces jest pod kontrolą. Biuro RM Nieruchomości nie ogranicza się do zwykłego wrzucenia ogłoszenia na portale. Oferta jest przygotowywana kompleksowo od A do Z. Moje mieszkanie otrzymało świetne zdjęcia, ujęcia z drona, rzuty i inne aranżacje wnętrz – było nie do poznania. Przyciągnęło to wielu oglądających klientów z których jeden zdecydował się na zakup. Pan Rafał to pasjonat nieruchomości z ogromną wiedzą budowlaną a także dotyczącą wszelkich procedur urzędowych i sądowych. Bardzo polecam współpracę z tym biurem.</blockquote><figcaption>Marcin Pszenny</figcaption></figure><figure class="rmp-karta"><div class="rmp-gw">★★★★★<span class="rmp-g">G</span></div><blockquote>Serdecznie polecam współpracę z Panem Dawidem. Proces współpracy był rzetelny, sprawny, komunikacja z klientem na super poziomie, zawsze można było się z Nim skontaktować i poradzić w sprawach wątpliwych.</blockquote><figcaption>Hubert Latarski</figcaption></figure><figure class="rmp-karta"><div class="rmp-gw">★★★★★<span class="rmp-g">G</span></div><blockquote>Jesteśmy bardzo zadowoleni super współpraca , polecam z czystym sercem.</blockquote><figcaption>Rafał Karpiak</figcaption></figure><figure class="rmp-karta"><div class="rmp-gw">★★★★★<span class="rmp-g">G</span></div><blockquote>Uzyskałam ogromną pomoc przy sprzedaży mieszkania w Morągu. Po zawarciu umowy, wzrosło zainteresowanie nieruchomością i bardzo szybko znaleźli się nabywcy. Załatwienie wszelkich formalności przebiegło sprawnie i bez żadnych problemów. Pan Dawid odznacza się dużą kulturą, cierpliwością, zaangażowaniem i służy dobrą radą. Wasze biuro było dla mnie ogromnym wsparciem. Bardzo DZIĘKUJĘ.</blockquote><figcaption>Jadwiga Szymkun</figcaption></figure></div></div>
+  </div>
+</section>
+
+<!-- ================= PANORAMA 360 (bez zmian) ================= -->
+<section class="rmz" id="rmz"><div class="rmz-okno">
+<div style="position:relative; width:100%; max-width:1200px; margin:0 auto; aspect-ratio:16/9; border-radius:14px; overflow:hidden; box-shadow:0 6px 24px rgba(0,0,0,.15);">
+  <iframe src="https://sb360.online/yfvkks" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" loading="lazy" allow="fullscreen; accelerometer; gyroscope; xr-spatial-tracking" allowfullscreen title="Panorama 360: gdzie jest Biuro RM Nieruchomości"></iframe>
+</div></div></section>
 
 <!-- ================= ŻYWY RAFAŁ ================= -->
 <section class="rmr" id="rmr">
@@ -506,6 +1351,13 @@ W.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(upd)}
 powtarzaj(D.getElementById('rmu'),function(){D.querySelectorAll('.rmu-karta').forEach(function(k,i){k.style.transitionDelay=(i*0.08)+'s'})});
 var rmr=D.getElementById('rmr'),rv=rmr.querySelector('video');
 powtarzaj(rmr,function(){if(spokoj){return}if(!rv.getAttribute('src')){rv.src=rv.dataset.src}var p=rv.play();if(p){p.catch(function(){})}},function(){rv.pause()});
+
+/* --- KARTY ODWRACANE, OPINIE, SEKCJE 1:1 --- */
+D.querySelectorAll('.rmf').forEach(function(sek){powtarzaj(sek,function(){sek.querySelectorAll('.rmf-karta').forEach(function(k,i){k.style.transitionDelay=(i*0.08)+'s'})},function(){sek.querySelectorAll('.rmf-karta').forEach(function(k){k.setAttribute('aria-expanded','false')})})});
+D.querySelectorAll('.rmf-karta').forEach(function(k){k.addEventListener('click',function(){k.style.transitionDelay='0s';k.setAttribute('aria-expanded',k.getAttribute('aria-expanded')==='true'?'false':'true')})});
+powtarzaj(D.getElementById('rmp'));
+D.querySelectorAll('.rmp-karta').forEach(function(k){k.addEventListener('click',function(){k.classList.toggle('otw')})});
+D.querySelectorAll('.rmz').forEach(function(z){powtarzaj(z)});
 })();
 </script>
 </body>
