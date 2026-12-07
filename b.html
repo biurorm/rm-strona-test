@@ -410,6 +410,197 @@ section.rmz{padding:40px 24px 90px;background:#fff}
 .rmz.gra .rma-podpis{clip-path:inset(0 0 0 0)}
 .rm-about-modern .photo-card:hover img.rma-podpis{transform:none}
 @media (prefers-reduced-motion:reduce){.rm-about-modern .rma-podpis{clip-path:none}}
+
+/* ===== 07.12 wieczór: wszystko w 3D i w ruchu ===== */
+.rm3w{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em 0 .1em;margin:-.14em 0 -.1em}
+.rm3w>span{display:inline-block;transform:perspective(600px) translateY(105%) rotateX(-75deg);transform-origin:50% 100%;opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s;transition-delay:calc(var(--i)*45ms)}
+.gra .rm3w>span{transform:none;opacity:1}
+
+/* --- karty odwracane: głębia, światło za kursorem, fala przy przewijaniu --- */
+.rmf{perspective:2000px;overflow:hidden}
+.rmf-siatka{transform-style:preserve-3d}
+.rmf-karta{position:relative;transform:translate3d(0,90px,-320px) rotateX(-55deg) rotateY(var(--ey,0deg));transition:opacity .8s,transform 1.1s cubic-bezier(.2,.85,.25,1.08)}
+.rmf-karta:nth-child(3n+1){--ey:-22deg}.rmf-karta:nth-child(3n){--ey:22deg}
+.rmf.gra .rmf-karta{transform:none}
+.rmf-karta .rmf-srodek,.rmf-karta:hover .rmf-srodek,.rmf-karta[aria-expanded="true"] .rmf-srodek{transform:rotateX(var(--rx,0deg)) rotateY(calc(var(--ry,0deg) + var(--fl,0deg))) translateZ(var(--tz,0px));transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.rmf-karta:hover{--tz:26px}
+.rmf-karta[aria-expanded="true"]{--fl:180deg}
+.rmf-przod b{text-shadow:0 10px 24px rgba(11,46,35,.18)}
+.rmf-przod>*,.rmf-tyl>*{transition:opacity .25s}
+.rmf-karta[aria-expanded="true"] .rmf-przod>*{opacity:0}
+.rmf-karta[aria-expanded="false"] .rmf-tyl>*{opacity:0}
+.rmf-karta[aria-expanded="true"] .rmf-tyl>*{transition-delay:.25s}
+.rmf-nr{position:absolute;right:16px;bottom:4px;font:700 104px/1 'Clash Display',sans-serif;color:transparent;-webkit-text-stroke:1.5px rgba(15,59,46,.13);pointer-events:none}
+.rmf-ciemna .rmf-nr{-webkit-text-stroke-color:rgba(159,232,212,.2)}
+.rmf-przod::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,-20%),rgba(159,232,212,.38),transparent 55%);opacity:0;transition:opacity .35s}
+.rmf-karta:hover .rmf-przod::before{opacity:1}
+.rmf-jasna .rmf-przod{box-shadow:0 2px 0 #e3ece7,0 18px 40px rgba(15,23,42,.08)}
+.rmf-jasna .rmf-karta:hover .rmf-przod{box-shadow:0 2px 0 #9FD3B8,0 40px 70px rgba(15,59,46,.18)}
+.rmf-ciemna .rmf-przod{background:linear-gradient(155deg,#1a5443,#0c3226 70%);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.rmf-ciemna .rmf-karta:hover .rmf-przod{background:linear-gradient(155deg,#1f6250,#0e3a2c 70%);box-shadow:0 40px 80px rgba(0,0,0,.5),0 0 40px rgba(159,232,212,.22)}
+
+/* --- oferty: przypięte, przewijanie myszką przesuwa karty w 3D --- */
+.rmo{position:relative;padding:0;background:#f4f7f5}
+.rmo-przyklej{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:30px 0 24px}
+.rmo-licz{font:600 15px Inter;color:#0b2e23;letter-spacing:1px;white-space:nowrap}
+.rmo-licz b{font:700 26px 'Clash Display',sans-serif}
+.rmo-pas{max-width:1240px;margin:18px auto 0;padding:0 24px;width:100%}
+.rmo-pas span{display:block;height:3px;background:#dbe7e1;border-radius:3px;overflow:hidden}
+.rmo-pas i{display:block;height:100%;background:#0b2e23;transform-origin:0 50%;transform:scaleX(0)}
+.rmo-scena{perspective:1400px;perspective-origin:50% 45%}
+.rmo .rmo-tor{display:flex;gap:26px;overflow:visible;width:max-content;scroll-snap-type:none;transform-style:preserve-3d;will-change:transform;padding:34px max(24px,calc((100vw - 1240px)/2 + 24px)) 34px;perspective:none}
+.rmo .rmo-karta{flex:0 0 360px;opacity:1;transform:none;transition:box-shadow .35s;will-change:transform}
+.rmo .rmo-karta:hover{box-shadow:0 34px 70px rgba(11,46,35,.25)}
+.rmo-zwykle{height:auto!important}.rmo-zwykle .rmo-przyklej{position:relative;height:auto;padding:80px 0 60px}
+.rmo-zwykle .rmo-tor{width:auto;overflow-x:auto;transform:none!important}
+
+/* --- dom: prawdziwa budowa, zdjęcia składają się w 3D --- */
+.rmd-scena{position:relative;height:min(64vh,540px);perspective:1600px;perspective-origin:50% 20%}
+.rmd-stos{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--tx,7deg)) rotateY(var(--ty,-13deg));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.rmd-foto{position:absolute;left:0;right:0;top:16%;margin:0;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#0b2e23;box-shadow:0 40px 80px rgba(0,0,0,.5),0 0 0 1px rgba(159,232,212,.25);will-change:transform,opacity;transform-origin:50% 100%}
+.rmd-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.rmd-foto figcaption{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:8px;background:rgba(6,26,20,.82);color:#fff;font:700 12px Inter;letter-spacing:1px;text-transform:uppercase;padding:6px 12px 6px 6px;border-radius:999px}
+.rmd-foto figcaption b{width:24px;height:24px;border-radius:50%;background:var(--rm-mieta);color:#061a14;display:flex;align-items:center;justify-content:center;font:700 13px 'Clash Display',sans-serif;letter-spacing:0}
+.rmd-podloga{position:absolute;left:4%;right:4%;bottom:2%;height:70px;border-radius:50%;background:radial-gradient(ellipse,rgba(159,232,212,.32),transparent 70%);filter:blur(12px);opacity:.35;transition:opacity .8s}
+.rmd.gotowy .rmd-podloga{opacity:1}
+.rmd .rmd-hint{top:auto;bottom:-4px}
+
+/* --- baza kupujących --- */
+.rmb{position:relative;padding:110px 24px 70px;background:linear-gradient(180deg,#fff,#eef5f1);overflow:hidden;color:#0f172a}
+.rmb-siatka,.rmw-siatka{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1fr 1.05fr;gap:50px;align-items:center}
+.rmb h2,.rmw h2{font-family:'Clash Display',sans-serif;font-size:clamp(30px,3.6vw,48px);line-height:1.06;letter-spacing:-.02em;margin:10px 0 18px}
+.rmb .rms-nad{color:#1f7a5c}
+.rmb-lead,.rmw-lead{font-size:17px;line-height:1.65;margin:0 0 22px;color:#475569}
+.rmb-lista{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:12px}
+.rmb-lista li{position:relative;padding-left:36px;font:600 15.5px/1.45 Inter;opacity:0;translate:-24px 0;transition:opacity .6s,translate .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(.5s + var(--i)*.12s)}
+.rmb-lista li::before{content:"✓";position:absolute;left:0;top:-2px;width:26px;height:26px;border-radius:50%;background:var(--rm-mieta);color:#0b2e23;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.gra .rmb-lista li{opacity:1;translate:none}
+.rmb-scena{position:relative;height:560px;perspective:1300px;perspective-origin:50% 30%}
+.rmb-3d{position:absolute;left:50%;top:50%;transform-style:preserve-3d;transform:rotateX(-12deg) scale(.7);opacity:0;transition:transform 1.3s cubic-bezier(.2,.8,.2,1),opacity .8s}
+.rmb.gra .rmb-3d{transform:rotateX(-12deg);opacity:1}
+.rmb-oferta{position:absolute;width:250px;left:-125px;top:-150px;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 30px 70px rgba(11,46,35,.28);transform:translateZ(0)}
+.rmb-oferta img{width:100%;height:150px;object-fit:cover;display:block}
+.rmb-oferta div{padding:14px 16px 16px}
+.rmb-oferta small{font:800 10.5px Inter;letter-spacing:1.5px;text-transform:uppercase;color:#1f7a5c}
+.rmb-oferta b{display:block;font:600 15px/1.35 Inter;color:#0b2e23;margin:4px 0 10px}
+.rmb-traf{display:inline-flex;align-items:center;gap:8px;background:#0b2e23;color:#fff;font:600 12.5px Inter;padding:7px 12px;border-radius:999px}
+.rmb-traf i{font:700 16px 'Clash Display',sans-serif;font-style:normal;color:var(--rm-mieta)}
+.rmb.gra .rmb-oferta{animation:rmbpuls 2.6s ease-in-out 1.6s infinite}
+@keyframes rmbpuls{50%{box-shadow:0 30px 70px rgba(11,46,35,.28),0 0 0 10px rgba(159,232,212,.35)}}
+.rmb-zap{position:absolute;width:210px;left:-105px;top:-36px;background:rgba(255,255,255,.96);border:1px solid #dce8e2;border-radius:16px;padding:10px 14px;font:500 12px/1.35 Inter;color:#475569;box-shadow:0 14px 30px rgba(11,46,35,.12);will-change:transform,opacity}
+.rmb-zap b{display:block;font:600 13.5px/1.3 Inter;color:#0b2e23}
+.rmb-zap em{display:none;font:800 10.5px Inter;font-style:normal;letter-spacing:1px;text-transform:uppercase;color:#0b2e23;margin-top:4px}
+.rmb.gra .rmb-zap.traf{background:var(--rm-mieta);border-color:#6fc9ad;box-shadow:0 14px 34px rgba(31,122,92,.35)}
+.rmb.gra .rmb-zap.traf em{display:block}
+.rmb-uwaga{max-width:1240px;margin:16px auto 0;font:500 12px Inter;color:#7b8c84;text-align:right}
+
+/* --- współpraca z biurami --- */
+.rmw{position:relative;padding:110px 24px;background:radial-gradient(1000px 600px at 20% 40%,#1a5443 0%,#0b2e23 55%,#061a14 100%);color:#fff;overflow:hidden}
+.rmw-lead{color:rgba(255,255,255,.8)}
+.rmw .rmb-lista li{color:#fff}
+.rmw-scena{position:relative;height:520px;perspective:1500px}
+.rmw-3d{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--wx,4deg)) rotateY(var(--wy,14deg));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.rmw-foto{position:absolute;left:0;right:6%;top:8%;margin:0;border-radius:22px;overflow:hidden;box-shadow:0 50px 90px rgba(0,0,0,.55),0 0 0 1px rgba(159,232,212,.3);transform:translate3d(0,var(--wf,0px),0);opacity:0;translate:0 60px;transition:opacity .9s,translate 1.2s cubic-bezier(.2,.8,.2,1)}
+.rmw-foto img{display:block;width:100%;height:auto}
+.rmw-foto figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 18px 14px;background:linear-gradient(transparent,rgba(6,26,20,.85));font:600 13px Inter}
+.rmw-film{position:absolute;right:0;bottom:2%;width:31%;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#0b2e23;box-shadow:0 40px 70px rgba(0,0,0,.6),0 0 0 3px var(--rm-mieta);transform:translate3d(0,var(--wv,0px),110px) rotateY(-10deg);opacity:0;translate:40px 0;transition:opacity .9s .3s,translate 1.2s cubic-bezier(.2,.8,.2,1) .3s}
+.rmw-film video{width:100%;height:100%;object-fit:cover;display:block}
+.rmw-znak{position:absolute;left:5%;bottom:4%;transform:translateZ(150px);background:#fff;color:#0b2e23;border-radius:16px;padding:12px 16px;font:600 13px/1.3 Inter;box-shadow:0 24px 50px rgba(0,0,0,.45);opacity:0;scale:.7;transition:opacity .6s .7s,scale .8s cubic-bezier(.2,.8,.2,1.3) .7s;animation:rmplyw 4s ease-in-out infinite}
+@keyframes rmplyw{50%{translate:0 -8px}}
+.rmw-znak b{display:block;font:700 18px 'Clash Display',sans-serif}
+.rmw.gra .rmw-foto,.rmw.gra .rmw-film{opacity:1;translate:none}
+.rmw.gra .rmw-znak{opacity:1;scale:1}
+
+/* --- więcej niż pośrednictwo: prawdziwe zdjęcia --- */
+.rmu .rmu-karta{padding:0 0 22px;transform:translate3d(0,70px,-260px) rotateX(-40deg);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .35s,opacity .8s}
+.rmu.gra .rmu-karta{transform:none;transition:transform 1s cubic-bezier(.2,.85,.25,1.05),box-shadow .35s,opacity .8s}
+.rmu-foto{position:relative;height:190px;border-radius:22px 22px 0 0;overflow:hidden;transform:translateZ(30px);box-shadow:0 18px 30px rgba(11,46,35,.18)}
+.rmu-foto img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.16) translate(calc(var(--px,0)*-14px),calc(var(--py,0)*-16px));transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.rmu .rmu-karta h3{margin:18px 22px 8px;transform:translateZ(40px)}
+.rmu .rmu-karta p{margin:0 22px;transform:translateZ(16px)}
+
+/* --- więcej niż agencja: tekst wjeżdża --- */
+.rmz .rm-about-modern .kicker,.rmz .rm-about-modern .content>p,.rmz .rm-about-modern .signature,.rmz .rm-about-modern .cta-btn{opacity:0;translate:0 26px;filter:blur(6px);transition:opacity .8s,translate .9s cubic-bezier(.2,.8,.2,1),filter .8s,transform .3s,box-shadow .3s,background .3s}
+.rmz.gra .rm-about-modern .kicker,.rmz.gra .rm-about-modern .content>p,.rmz.gra .rm-about-modern .signature,.rmz.gra .rm-about-modern .cta-btn{opacity:1;translate:none;filter:none}
+.rmz.gra .rm-about-modern .content>p:nth-of-type(1){transition-delay:.35s}
+.rmz.gra .rm-about-modern .content>p:nth-of-type(2){transition-delay:.5s}
+.rmz.gra .rm-about-modern .signature{transition-delay:1s}
+.rmz.gra .rm-about-modern .cta-btn{transition-delay:1.1s,1.1s,1.1s,0s,0s,0s}
+.rmz .rm-about-modern .highlight{background-image:linear-gradient(transparent 60%,rgba(159,232,212,.7) 60%);background-repeat:no-repeat;background-size:0% 100%;transition:background-size 1.2s cubic-bezier(.6,0,.2,1)}
+.rmz.gra .rm-about-modern .highlight{background-size:100% 100%;transition-delay:1.1s}
+.rmz .rm-about-modern .quote-box{transform:perspective(900px) rotateY(32deg) translateX(-40px);transform-origin:0 50%;opacity:0;transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .7s,opacity .8s .7s}
+.rmz.gra .rm-about-modern .quote-box{transform:none;opacity:1}
+.rmz .rm-about-modern .tag{opacity:0;scale:.6;rotate:x 70deg;transition:all .3s ease,opacity .6s,scale .8s cubic-bezier(.2,.8,.2,1.4),rotate .8s;transition-delay:0s,calc(1.2s + var(--i)*.1s),calc(1.2s + var(--i)*.1s),calc(1.2s + var(--i)*.1s)}
+.rmz.gra .rm-about-modern .tag{opacity:1;scale:1;rotate:none;animation:rmtag 4s ease-in-out calc(2.2s + var(--i)*.5s) infinite}
+@keyframes rmtag{50%{translate:0 -5px}}
+.rmz .rm-about-modern .photo-wrapper{perspective:1200px}
+.rmz .rm-about-modern .photo-card{transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity 1s,rotate 1.2s cubic-bezier(.2,.8,.2,1),scale 1.2s cubic-bezier(.2,.8,.2,1);opacity:0;rotate:y -28deg;scale:.9}
+.rmz.gra .rm-about-modern .photo-card{opacity:1;rotate:none;scale:1}
+
+/* --- społeczność: ikony jak monety w 3D, tło w ruchu --- */
+.rm-social-premium::before{background:radial-gradient(circle,rgba(159,232,212,.42) 0%,transparent 65%)!important;animation:rmplama 11s ease-in-out infinite alternate}
+.rm-social-premium::after{content:"";position:absolute;width:460px;height:460px;right:-140px;bottom:-200px;border-radius:50%;background:radial-gradient(circle,rgba(15,59,46,.14),transparent 65%);animation:rmplama2 9s ease-in-out infinite alternate;z-index:0}
+@keyframes rmplama{0%{transform:translate(-80%,-50%) scale(.85)}100%{transform:translate(-20%,-58%) scale(1.2)}}
+@keyframes rmplama2{0%{transform:translate(0,0)}100%{transform:translate(-160px,-90px)}}
+.rm-social-premium .social-grid{perspective:900px}
+.rmz .rm-social-premium .social-card{opacity:0;rotate:y -200deg;translate:0 50px;box-shadow:0 5px 0 #d7e3dd,0 16px 32px rgba(15,59,46,.14);transition:background .4s,color .4s,transform .4s,box-shadow .4s,border-color .4s,opacity .7s,rotate 1.3s cubic-bezier(.2,.8,.2,1.1),translate 1s cubic-bezier(.2,.8,.2,1);transition-delay:0s,0s,0s,0s,0s,calc(.4s + var(--i)*.15s),calc(.4s + var(--i)*.15s),calc(.4s + var(--i)*.15s)}
+.rmz.gra .rm-social-premium .social-card{opacity:1;rotate:none;translate:none;animation:rmmoneta 5s ease-in-out calc(1.9s + var(--i)*.45s) infinite}
+@keyframes rmmoneta{0%,100%{rotate:y 0deg;translate:0 0}50%{rotate:y 22deg;translate:0 -9px}}
+.rmz .rm-social-premium p{opacity:0;filter:blur(6px);transition:opacity .8s .3s,filter .8s .3s}
+.rmz.gra .rm-social-premium p{opacity:1;filter:none}
+
+/* --- wideo: wachlarz 3D i fala przy przewijaniu --- */
+.rm-videos-carousel{position:relative}
+.rm-videos-carousel::before{content:"";position:absolute;width:700px;height:700px;left:-200px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(159,232,212,.3),transparent 65%);animation:rmplama2 10s ease-in-out infinite alternate;pointer-events:none}
+.rm-videos-carousel .rm-v-slider-viewport{perspective:1400px;padding-top:20px}
+.rmz .rm-videos-carousel .rm-v-item{opacity:0;transform:translate3d(80px,50px,-300px) rotateY(-40deg);transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .7s;transition-delay:calc(var(--i)*.12s)}
+.rmz.gra .rm-videos-carousel .rm-v-item{opacity:1;transform:rotateX(var(--vx,0deg)) rotateY(var(--vy,0deg)) translateZ(var(--vz,0px))}
+.rmz.gra .rm-videos-carousel .rm-v-item:hover{--vz:46px}
+.rm-videos-carousel .rm-v-card{box-shadow:0 24px 50px rgba(11,46,35,.22)}
+.rm-videos-carousel .rm-v-play{animation:rmpuls 2.4s infinite}
+@keyframes rmpuls{0%{box-shadow:0 0 0 0 rgba(159,232,212,.7)}100%{box-shadow:0 0 0 20px rgba(159,232,212,0)}}
+
+/* --- panorama 360 w 3D --- */
+#rmz{perspective:1600px;perspective-origin:50% 0;padding-top:60px;overflow:hidden}
+#rmz .rmz-okno{transform-style:preserve-3d}
+#rmz .rmz-ekran{transform:rotateX(var(--pr,0deg)) scale(var(--ps,1));transform-origin:50% 100%;box-shadow:0 60px 100px rgba(11,46,35,.35),0 0 0 6px #0b2e23,0 0 0 8px rgba(159,232,212,.65)!important;will-change:transform}
+#rmz .rmz-okno::after{content:"";display:block;max-width:1000px;height:70px;margin:-6px auto 0;border-radius:50%;background:radial-gradient(ellipse,rgba(11,46,35,.35),transparent 70%);filter:blur(10px)}
+.rmz-chip{display:table;margin:0 auto 22px;background:#0b2e23;color:#fff;font:600 13px Inter;padding:9px 16px;border-radius:999px;box-shadow:0 12px 30px rgba(11,46,35,.25);animation:rmlew 4s ease-in-out infinite}
+.rmz-chip b{color:var(--rm-mieta)}
+
+@media (max-width:1024px){
+ .rmb-siatka,.rmw-siatka{grid-template-columns:1fr;gap:20px}
+}
+@media (max-width:767px){
+ .rmf-nr{font-size:84px}
+ .rmo-licz b{font-size:20px}
+ .rmo .rmo-karta{flex-basis:78vw}
+ .rmo-przyklej{padding:16px 0}
+ .rmd-scena{height:34svh;order:-1}.rmd-foto{top:6%}
+ .rmb-zap{width:170px;left:-85px;font-size:11px}
+ .rmb,.rmw{padding:70px 16px 60px}
+ .rmb-scena{height:540px;margin:0 -16px}.rmb-3d{transform:scale(.7)}.rmb.gra .rmb-3d{transform:none}
+ .rmb-oferta{width:200px;left:-100px;top:-120px}.rmb-oferta img{height:110px}
+ .rmb-uwaga{text-align:center}
+ .rmw-scena{height:330px;order:-1}.rmw-tekst{order:1}
+ .rmu-foto{height:170px}
+ .rmu .rmu-karta{display:block;padding:0 0 18px}
+ .rmu .rmu-karta h3{margin:14px 18px 6px}.rmu .rmu-karta p{margin:0 18px}
+ #rmz{padding:40px 12px 70px}
+}
+@media (prefers-reduced-motion:reduce){
+ .rm3w>span{transform:none!important;opacity:1!important}
+ .rmb-lista li,.rmw-foto,.rmw-film,.rmw-znak,.rmb-3d,.rm-about-modern .tag,.rm-about-modern .photo-card,.rm-social-premium .social-card,.rmz .rm-about-modern .kicker,.rmz .rm-about-modern .content>p,.rmz .rm-about-modern .signature,.rmz .rm-about-modern .cta-btn,.rmz .rm-social-premium p{opacity:1!important;translate:none!important;rotate:none!important;scale:none!important;filter:none!important;animation:none!important}
+ .rm-about-modern .quote-box,.rmz .rm-videos-carousel .rm-v-item,.rmu .rmu-karta{opacity:1!important;transform:none!important}
+ .rm-about-modern .highlight{background-size:100% 100%}
+ .rm-social-premium::before,.rm-social-premium::after,.rm-videos-carousel::before,.rmz-chip,.rm-videos-carousel .rm-v-play,.rmb-oferta{animation:none!important}
+}
+
+/* Safari: strony karty przełączane widocznością w połowie obrotu (nie ufamy samemu backface-visibility) */
+.rmf .rmf-karta .rmf-tyl{visibility:hidden;transition:visibility 0s .3s}
+.rmf .rmf-karta .rmf-przod{visibility:visible;transition:visibility 0s .3s}
+.rmf .rmf-karta[aria-expanded="true"] .rmf-tyl{visibility:visible}
+.rmf .rmf-karta[aria-expanded="true"] .rmf-przod{visibility:hidden}
 </style>
 </head>
 <body>
@@ -467,8 +658,12 @@ section.rmz{padding:40px 24px 90px;background:#fff}
 
 <!-- ================= OFERTY ================= -->
 <section class="rmo" id="rmo">
+ <div class="rmo-przyklej">
   <div class="rmo-glowa"><span class="rms-nad">Oferty</span><h2>Nieruchomości, które teraz prowadzimy.</h2>
+  <span class="rmo-licz"><b id="rmoNr">01</b> / <span id="rmoIle">08</span></span>
   <div class="rmo-strz"><button class="rmo-w" data-k="-1" aria-label="Poprzednie">‹</button><button class="rmo-w" data-k="1" aria-label="Następne">›</button></div></div>
+  <div class="rmo-pas"><span><i></i></span></div>
+  <div class="rmo-scena">
   <div class="rmo-tor" id="rmoTor">
     <a class="rmo-karta" href="https://rmnieruchomosci.pl/mieszkanie-sprzedaz-414m2-379000pln-podgorna-elblag-warminsko-mazurskie,119/15406/OMS"><div class="rmo-foto"><img src="https://rmnieruchomosci.pl/imgtmpv2/116/291/590/e2534687v1_ee51215d5d732e20399c92d59fee4db6.jpg?asariApiImg=116291590&amp;size=offer-details&amp;offerId=12994230&amp;override=eyJ3IjoyMDQ4LCJoIjoxMzY1LCJjcm9wIjpmYWxzZSwid2F0ZXJtYXJrIjoxLCJzdGFtcCI6dHJ1ZSwiaW1hZ2VJZCI6MTE2MjkxNTkwLCJvZmZlcklkIjoxMjk5NDIzMH0&amp;sig=d7cb1c75e9842759" alt="Mieszkanie · Sprzedaż, Elbląg, Zawada" loading="lazy" decoding="async"><span class="rmo-pin"><img src="media/ikony/round_pushpin.webp" alt="">Elbląg, Zawada</span><span class="rmo-typ">Mieszkanie · Sprzedaż</span></div><div class="rmo-opis"><b>2 pokoje z osobną kuchnią, 41,4 m², 8 piętro, winda</b><span class="rmo-cena">379 000 zł<i>→</i></span></div></a>
     <a class="rmo-karta" href="https://rmnieruchomosci.pl/mieszkanie-sprzedaz-668m2-449000pln-ogrodowa-elblag-warminsko-mazurskie,118/15406/OMS"><div class="rmo-foto"><img src="https://rmnieruchomosci.pl/imgtmpv2/116/954/134/62ed26bev1_e6441dacb8649ba024131eb56e04df95.jpg?asariApiImg=116954134&amp;size=offer-details&amp;offerId=12992617&amp;override=eyJ3IjoyMDQ4LCJoIjoxMzY1LCJjcm9wIjpmYWxzZSwid2F0ZXJtYXJrIjoxLCJzdGFtcCI6dHJ1ZSwiaW1hZ2VJZCI6MTE2OTU0MTM0LCJvZmZlcklkIjoxMjk5MjYxN30&amp;sig=1a6fe8315e78cefe" alt="Mieszkanie · Sprzedaż, Elbląg, ul. Ogrodowa" loading="lazy" decoding="async"><span class="rmo-pin"><img src="media/ikony/round_pushpin.webp" alt="">Elbląg, ul. Ogrodowa</span><span class="rmo-typ">Mieszkanie · Sprzedaż</span></div><div class="rmo-opis"><b>3 pokoje 66,8 m², balkon 8 m²</b><span class="rmo-cena">449 000 zł<i>→</i></span></div></a>
@@ -479,7 +674,9 @@ section.rmz{padding:40px 24px 90px;background:#fff}
     <a class="rmo-karta" href="https://rmnieruchomosci.pl/mieszkanie-wynajem-403m2-2200pln-teatralna-elblag-warminsko-mazurskie,15/15406/OMW"><div class="rmo-foto"><img src="https://rmnieruchomosci.pl/imgtmpv2/117/164/918/8b0f6d29v1_1b2c0580ca951119f3ad61d68805ef9e.jpg?asariApiImg=117164918&amp;size=offer-details&amp;offerId=13031083&amp;override=eyJ3IjoyMDQ4LCJoIjoxMzY1LCJjcm9wIjpmYWxzZSwid2F0ZXJtYXJrIjoxLCJzdGFtcCI6dHJ1ZSwiaW1hZ2VJZCI6MTE3MTY0OTE4LCJvZmZlcklkIjoxMzAzMTA4M30&amp;sig=607e7ef0a5ecdccd" alt="Mieszkanie · Wynajem, Elbląg, ul. Teatralna" loading="lazy" decoding="async"><span class="rmo-pin"><img src="media/ikony/round_pushpin.webp" alt="">Elbląg, ul. Teatralna</span><span class="rmo-typ">Mieszkanie · Wynajem</span></div><div class="rmo-opis"><b>Pierwszy najemca po remoncie. 2 pokoje, 40,3 m²</b><span class="rmo-cena">2 200 zł / mies.<i>→</i></span></div></a>
     <a class="rmo-karta" href="https://rmnieruchomosci.pl/lokal-wynajem-946m2-1500pln-gen-jaroslawa-dabrowskiego-elblag-warminsko-mazurskie,8/15406/OLW"><div class="rmo-foto"><img src="https://rmnieruchomosci.pl/imgtmpv2/117/056/686/f5ba9a54v1_020fba2b6617243ae945de83e41b8568.jpg?asariApiImg=117056686&amp;size=offer-details&amp;offerId=13059095&amp;override=eyJ3IjoyMDQ4LCJoIjoxMzY1LCJjcm9wIjpmYWxzZSwid2F0ZXJtYXJrIjoxLCJzdGFtcCI6dHJ1ZSwiaW1hZ2VJZCI6MTE3MDU2Njg2LCJvZmZlcklkIjoxMzA1OTA5NX0&amp;sig=c7d9c41bb2ff3755" alt="Lokal · Wynajem, Elbląg, ul. Dąbrowskiego" loading="lazy" decoding="async"><span class="rmo-pin"><img src="media/ikony/round_pushpin.webp" alt="">Elbląg, ul. Dąbrowskiego</span><span class="rmo-typ">Lokal · Wynajem</span></div><div class="rmo-opis"><b>Piętro biurowe 94,6 m², duża sala i 3 gabinety, parking</b><span class="rmo-cena">1 500 zł / mies.<i>→</i></span></div></a>
   </div>
+  </div>
   <div class="rmo-dol"><a href="https://rmnieruchomosci.pl/oferty/">Zobacz wszystkie oferty →</a></div>
+ </div>
 </section>
 
 <!-- ================= CO ZYSKUJESZ ================= -->
@@ -515,21 +712,52 @@ section.rmz{padding:40px 24px 90px;background:#fff}
     </ol>
     <a class="rmh-glowny rmd-cta" href="https://rmnieruchomosci.pl/wycena-nieruchomosci/">Zacznijmy od fundamentu <span class="strz">→</span></a>
    </div>
-   <div class="rmd-rys">
-    <svg viewBox="0 0 520 400" role="img" aria-label="Dom stawiany warstwami: fundament to analiza, ściany to wycena, okna to kampania, dach to negocjacje, na końcu klucze">
-     <defs><radialGradient id="rmdBlask"><stop offset="0" stop-color="#9FE8D4" stop-opacity=".45"/><stop offset="1" stop-color="#9FE8D4" stop-opacity="0"/></radialGradient></defs>
-     <ellipse class="rmd-blask" cx="190" cy="240" rx="230" ry="190" fill="url(#rmdBlask)"/>
-     <ellipse cx="190" cy="380" rx="190" ry="14" fill="rgba(0,0,0,.35)"/>
-     <g data-w="0" data-h="260"><rect x="34" y="330" width="312" height="42" rx="6" fill="#8fa39b" stroke="#061a14" stroke-width="5"/><path d="M34 351H346M80 330v21M140 330v21M200 330v21M260 330v21M320 330v21M110 351v21M170 351v21M230 351v21M290 351v21" stroke="#061a14" stroke-width="3"/><rect x="352" y="333" width="150" height="36" rx="16" fill="#061a14" stroke="#9FE8D4" stroke-width="2"/><text x="427" y="358" text-anchor="middle" fill="#9FE8D4" font-size="17">ANALIZA</text></g>
-     <g data-w="1" data-h="320"><rect x="56" y="200" width="268" height="132" fill="#f4f7f5" stroke="#061a14" stroke-width="5"/><rect x="290" y="203" width="31" height="126" fill="#d9e6e0"/><path d="M324 306H362" stroke="#9FE8D4" stroke-width="3"/><rect x="362" y="288" width="140" height="36" rx="16" fill="#061a14" stroke="#9FE8D4" stroke-width="2"/><text x="432" y="313" text-anchor="middle" fill="#9FE8D4" font-size="17">WYCENA</text></g>
-     <g data-w="2" data-h="360"><rect class="rmd-szyba" x="82" y="222" width="72" height="58" rx="4" fill="#9FE8D4" stroke="#061a14" stroke-width="5"/><rect class="rmd-szyba" x="226" y="222" width="72" height="58" rx="4" fill="#9FE8D4" stroke="#061a14" stroke-width="5"/><path d="M118 222v58M82 251h72M262 222v58M226 251h72" stroke="#061a14" stroke-width="4"/><path d="M300 244H362" stroke="#9FE8D4" stroke-width="3"/><rect x="362" y="226" width="140" height="36" rx="16" fill="#061a14" stroke="#9FE8D4" stroke-width="2"/><text x="432" y="251" text-anchor="middle" fill="#9FE8D4" font-size="17">KAMPANIA</text></g>
-     <g data-w="3" data-h="420"><rect x="262" y="100" width="34" height="70" fill="#8fa39b" stroke="#061a14" stroke-width="5"/><polygon points="20,210 190,80 360,210" fill="#0F3B2E" stroke="#061a14" stroke-width="5" stroke-linejoin="round"/><path d="M70 180H310M105 150H275M145 120H235" stroke="#1f5a47" stroke-width="4"/><path d="M294 156H362" stroke="#9FE8D4" stroke-width="3"/><rect x="362" y="138" width="140" height="36" rx="16" fill="#061a14" stroke="#9FE8D4" stroke-width="2"/><text x="432" y="163" text-anchor="middle" fill="#9FE8D4" font-size="16">NEGOCJACJE</text></g>
-     <g data-w="4" data-h="380"><rect x="162" y="262" width="56" height="70" rx="4" fill="#0F3B2E" stroke="#061a14" stroke-width="5"/><circle cx="206" cy="300" r="5" fill="#9FE8D4" stroke="#061a14" stroke-width="2"/><image href="media/ikony/key.webp" x="212" y="272" width="76" height="76"/><image href="media/ikony/sparkles.webp" x="300" y="34" width="62" height="62"/></g>
-    </svg>
+   <div class="rmd-scena" id="rmdScena" role="img" aria-label="Dom stawiany etapami: fundament, ściany, okna, dach i klucze, tak jak etapy sprzedaży">
+    <div class="rmd-podloga"></div>
+    <div class="rmd-stos"><figure class="rmd-foto"><img src="media/dom/etap-1.webp" srcset="media/dom/etap-1-m.webp 900w, media/dom/etap-1.webp 1600w" sizes="(max-width:767px) 92vw, 620px" alt="Fundament domu: początek budowy" loading="lazy" decoding="async"><figcaption><b>1</b>Fundament</figcaption></figure><figure class="rmd-foto"><img src="media/dom/etap-2.webp" srcset="media/dom/etap-2-m.webp 900w, media/dom/etap-2.webp 1600w" sizes="(max-width:767px) 92vw, 620px" alt="Ściany domu w budowie" loading="lazy" decoding="async"><figcaption><b>2</b>Ściany</figcaption></figure><figure class="rmd-foto"><img src="media/dom/etap-3.webp" srcset="media/dom/etap-3-m.webp 900w, media/dom/etap-3.webp 1600w" sizes="(max-width:767px) 92vw, 620px" alt="Dom z oknami i więźbą dachu" loading="lazy" decoding="async"><figcaption><b>3</b>Okna</figcaption></figure><figure class="rmd-foto"><img src="media/dom/etap-4.webp" srcset="media/dom/etap-4-m.webp 900w, media/dom/etap-4.webp 1600w" sizes="(max-width:767px) 92vw, 620px" alt="Dom z gotowym dachem" loading="lazy" decoding="async"><figcaption><b>4</b>Dach</figcaption></figure><figure class="rmd-foto"><img src="media/dom/etap-5.webp" srcset="media/dom/etap-5-m.webp 900w, media/dom/etap-5.webp 1600w" sizes="(max-width:767px) 92vw, 620px" alt="Gotowy dom o zmierzchu" loading="lazy" decoding="async"><figcaption><b>5</b>Klucze</figcaption></figure></div>
     <div class="rmd-hint">Przewiń i postaw dom od fundamentu ↓</div>
    </div>
   </div>
   <div class="rmd-pasek" aria-hidden="true"><i></i></div>
+ </div>
+</section>
+
+<!-- ================= BAZA KUPUJĄCYCH ================= -->
+<section class="rmb" id="rmb">
+ <div class="rmb-siatka">
+  <div class="rmb-tekst">
+   <span class="rms-nad">Baza kupujących</span>
+   <h2>Pierwsi kupujący poznają Twoje mieszkanie przed portalami.</h2>
+   <p class="rmb-lead">Zbieramy zapytania od osób, które szukają konkretnie: ile pokoi, która dzielnica, jaki budżet. Nowa oferta najpierw trafia do tych, do których pasuje. Portale są dopiero potem.</p>
+   <ul class="rmb-lista"><li style="--i:0">Dopasowanie po metrażu, dzielnicy i budżecie</li><li style="--i:1">Pierwsze prezentacje bez czekania na ogłoszenie</li><li style="--i:2">Mniej przypadkowych oglądających w Twoim mieszkaniu</li></ul>
+   <a class="rmf-btn" href="https://rmnieruchomosci.pl/wycena-nieruchomosci/">Zgłoś nieruchomość <span>→</span></a>
+  </div>
+  <div class="rmb-scena" id="rmbScena" aria-hidden="true">
+   <div class="rmb-3d" id="rmb3d">
+    <div class="rmb-oferta"><img src="https://rmnieruchomosci.pl/imgtmpv2/116/954/134/62ed26bev1_e6441dacb8649ba024131eb56e04df95.jpg?asariApiImg=116954134&amp;size=offer-details&amp;offerId=12992617&amp;override=eyJ3IjoyMDQ4LCJoIjoxMzY1LCJjcm9wIjpmYWxzZSwid2F0ZXJtYXJrIjoxLCJzdGFtcCI6dHJ1ZSwiaW1hZ2VJZCI6MTE2OTU0MTM0LCJvZmZlcklkIjoxMjk5MjYxN30&amp;sig=1a6fe8315e78cefe" alt="" loading="lazy" decoding="async"><div><small>Nowa oferta</small><b>3 pokoje, 66,8 m², balkon 8 m²</b><span class="rmb-traf"><i id="rmbIle">0</i> dopasowania z bazy</span></div></div>
+    <div class="rmb-zap traf"><b>3 pokoje, Elbląg</b>do 460 tys. zł<em>✓ pasuje</em></div><div class="rmb-zap"><b>2 pokoje, Zawada</b>do 330 tys. zł<em>✓ pasuje</em></div><div class="rmb-zap traf"><b>Balkon, do 3. piętra</b>60–70 m²<em>✓ pasuje</em></div><div class="rmb-zap"><b>Dom z ogrodem</b>Malbork i okolice<em>✓ pasuje</em></div><div class="rmb-zap"><b>Kawalerka pod wynajem</b>Centrum<em>✓ pasuje</em></div><div class="rmb-zap traf"><b>3 pokoje, kredyt</b>zaświadczenie z banku<em>✓ pasuje</em></div><div class="rmb-zap"><b>Działka budowlana</b>Pasłęk<em>✓ pasuje</em></div><div class="rmb-zap"><b>2 pokoje, parter</b>Elbląg<em>✓ pasuje</em></div>
+   </div>
+  </div>
+ </div>
+ <p class="rmb-uwaga">Przykładowe zapytania. Dane kupujących zostają w biurze.</p>
+</section>
+
+<!-- ================= WSPÓŁPRACA Z BIURAMI ================= -->
+<section class="rmw" id="rmw">
+ <div class="rmw-siatka">
+  <div class="rmw-scena" id="rmwScena">
+   <div class="rmw-3d">
+    <figure class="rmw-foto"><img src="media/biura/grupa.webp" alt="Pośrednicy z biur nieruchomości z Elbląga na wspólnym śniadaniu" loading="lazy" decoding="async"><figcaption>Śniadanie biur nieruchomości z Elbląga, grudzień 2026</figcaption></figure>
+    <div class="rmw-film"><video muted playsinline loop preload="none" poster="media/biura/sala.jpg" data-src="media/biura/sala.mp4" aria-label="Sala podczas spotkania biur"></video></div>
+    <div class="rmw-znak"><b>Elbląg</b>biura przy jednym stole</div>
+   </div>
+  </div>
+  <div class="rmw-tekst">
+   <span class="rms-nad">Współpraca z biurami</span>
+   <h2>Konkurencja? Siedzimy przy jednym stole.</h2>
+   <p class="rmw-lead">W Elblągu biura zwykle ścigają się, kto pierwszy wystawi ogłoszenie. My zapraszamy je na wspólne śniadania. Kupujący na Twoje mieszkanie może dziś szukać przez inne biuro, więc wolimy, żeby to biuro znało Twoją ofertę.</p>
+   <ul class="rmb-lista"><li style="--i:0">Spotkania biur z Elbląga, które organizujemy od września 2026</li><li style="--i:1">Wspólne transakcje z innymi biurami z miasta</li><li style="--i:2">System MLS: Twoja oferta widoczna dla pośredników z innych biur</li></ul>
+  </div>
  </div>
 </section>
 
@@ -1262,11 +1490,11 @@ section.rmz{padding:40px 24px 90px;background:#fff}
 <section class="rmu" id="rmu">
   <div class="rmo-glowa rmu-glowa"><span class="rms-nad">Kompleksowa obsługa</span><h2>Więcej niż pośrednictwo</h2></div>
   <div class="rmu-siatka">
-   <div class="rmu-karta"><div class="rmu-ikona rmu-klucze"><img class="k1" src="media/ikony/key.webp" alt=""><img class="k2" src="media/ikony/key.webp" alt=""></div><h3>Transakcja wiązana bez stresu</h3><p>Zarządzamy sprzedażą starej i zakupem nowej nieruchomości tak, byś nie został ani dnia bez dachu nad głową. Pełna synchronizacja u notariusza.</p></div>
-   <div class="rmu-karta"><div class="rmu-ikona rmu-najemca"><img src="media/ikony/man_office_worker.webp" alt=""><img class="ok" src="media/ikony/check_mark_button.webp" alt=""></div><h3>Weryfikacja i dobór najemcy</h3><p>Nie zarządzamy najmem, skupiamy się na rygorystycznej selekcji. Wykorzystujemy rynkowe metody weryfikacji, by znaleźć najemców płacących na czas i szanujących Twój majątek.</p></div>
-   <div class="rmu-karta"><div class="rmu-ikona rmu-kasa"><img src="media/ikony/money_bag.webp" alt=""><i></i><i></i><i></i></div><h3>Finansowanie pod strategię</h3><p>Nasz doradca kredytowy dobiera finansowanie pod Twój plan życiowy, a nie pod narzuconą ofertę banku.</p></div>
-   <div class="rmu-karta"><div class="rmu-ikona rmu-pin"><img src="media/ikony/round_pushpin.webp" alt=""><i></i></div><h3>Poszukiwanie na zlecenie</h3><p>Dzięki systemowi MLS mamy dostęp do ofert innych biur oraz okazji „off-market”, niedostępnych na portalach. Sprawdzimy stan prawny i wynegocjujemy cenę.</p></div>
-   <div class="rmu-karta"><div class="rmu-ikona rmu-iskry"><img src="media/ikony/house_with_garden.webp" alt=""><img class="sp" src="media/ikony/sparkles.webp" alt=""></div><h3>Mieszkania „pod klucz”</h3><p>Gotowe do wprowadzenia mieszkania po generalnym remoncie, zaprojektowane z doświadczeniem z ponad 70 naszych projektów inwestycyjnych.</p></div>
+   <div class="rmu-karta"><div class="rmu-foto"><img src="media/uslugi/usl-1.webp" alt="Przekazanie kluczy u notariusza" loading="lazy" decoding="async"></div><h3>Transakcja wiązana bez stresu</h3><p>Zarządzamy sprzedażą starej i zakupem nowej nieruchomości tak, byś nie został ani dnia bez dachu nad głową. Pełna synchronizacja u notariusza.</p></div>
+   <div class="rmu-karta"><div class="rmu-foto"><img src="media/uslugi/usl-2.webp" alt="Sprawdzanie dokumentów najemcy" loading="lazy" decoding="async"></div><h3>Weryfikacja i dobór najemcy</h3><p>Nie zarządzamy najmem, skupiamy się na rygorystycznej selekcji. Wykorzystujemy rynkowe metody weryfikacji, by znaleźć najemców płacących na czas i szanujących Twój majątek.</p></div>
+   <div class="rmu-karta"><div class="rmu-foto"><img src="media/uslugi/usl-3.webp" alt="Rozmowa o finansowaniu z doradcą kredytowym" loading="lazy" decoding="async"></div><h3>Finansowanie pod strategię</h3><p>Nasz doradca kredytowy dobiera finansowanie pod Twój plan życiowy, a nie pod narzuconą ofertę banku.</p></div>
+   <div class="rmu-karta"><div class="rmu-foto"><img src="media/uslugi/usl-4.webp" alt="Szukanie mieszkania na mapie miasta" loading="lazy" decoding="async"></div><h3>Poszukiwanie na zlecenie</h3><p>Dzięki systemowi MLS mamy dostęp do ofert innych biur oraz okazji „off-market”, niedostępnych na portalach. Sprawdzimy stan prawny i wynegocjujemy cenę.</p></div>
+   <div class="rmu-karta"><div class="rmu-foto"><img src="media/uslugi/usl-5.webp" alt="Mieszkanie po generalnym remoncie, gotowe do wprowadzenia" loading="lazy" decoding="async"></div><h3>Mieszkania „pod klucz”</h3><p>Gotowe do wprowadzenia mieszkania po generalnym remoncie, zaprojektowane z doświadczeniem z ponad 70 naszych projektów inwestycyjnych.</p></div>
   </div>
 </section>
 
@@ -1280,8 +1508,8 @@ section.rmz{padding:40px 24px 90px;background:#fff}
 </section>
 
 <!-- ================= PANORAMA 360 (bez zmian) ================= -->
-<section class="rmz" id="rmz"><div class="rmz-okno">
-<div style="position:relative; width:100%; max-width:1200px; margin:0 auto; aspect-ratio:16/9; border-radius:14px; overflow:hidden; box-shadow:0 6px 24px rgba(0,0,0,.15);">
+<section class="rmz" id="rmz"><p class="rmz-chip"><b>360°</b> Złap widok i obróć, zobaczysz, gdzie jest biuro</p><div class="rmz-okno">
+<div class="rmz-ekran" style="position:relative; width:100%; max-width:1200px; margin:0 auto; aspect-ratio:16/9; border-radius:14px; overflow:hidden; box-shadow:0 6px 24px rgba(0,0,0,.15);">
   <iframe src="https://sb360.online/yfvkks" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" loading="lazy" allow="fullscreen; accelerometer; gyroscope; xr-spatial-tracking" allowfullscreen title="Panorama 360: gdzie jest Biuro RM Nieruchomości"></iframe>
 </div></div></section>
 
@@ -1365,7 +1593,7 @@ zdj.forEach(function(src,i){
   k.style.transform='rotateY('+(i*360/n)+'deg) translateZ('+R+'px)';
   kolo.appendChild(k);karty.push(k);
 });
-var kat=0,pred=spokoj?0:-0.12,predDocel=pred,ciagnie=false,xPop=0,widac=false;
+var kat=0,pred=spokoj?0:-0.05,predDocel=pred,ciagnie=false,xPop=0,widac=false;
 function rysuj(){
   kolo.style.transform='translateZ('+(-R*0.35)+'px) rotateY('+kat+'deg)';
   karty.forEach(function(k,i){
@@ -1374,7 +1602,7 @@ function rysuj(){
   });
 }
 function petla(){
-  if(!ciagnie){pred+=(predDocel-pred)*0.04;kat+=pred}
+  if(!ciagnie){pred+=(predDocel-pred)*0.03;kat+=pred}
   rysuj();
   if(widac){requestAnimationFrame(petla)}
 }
@@ -1385,28 +1613,15 @@ function stop(){if(!ciagnie){return}ciagnie=false;if(Math.abs(pred)<0.05){pred=p
 sc.addEventListener('mousedown',start);W.addEventListener('mousemove',ruch);W.addEventListener('mouseup',stop);
 sc.addEventListener('touchstart',start,{passive:true});sc.addEventListener('touchmove',ruch,{passive:true});sc.addEventListener('touchend',stop);
 rysuj();
-powtarzaj(D.getElementById('rms'),function(){if(!widac){widac=true;pred=spokoj?0:-2.2;requestAnimationFrame(petla)}},function(){widac=false});
+powtarzaj(D.getElementById('rms'),function(){if(!widac){widac=true;pred=spokoj?0:-1.1;requestAnimationFrame(petla)}},function(){widac=false});
 
 /* --- OFERTY: wejście, strzałki, karty pochylają się za kursorem --- */
-var rmo=D.getElementById('rmo'),tor=D.getElementById('rmoTor');
-powtarzaj(rmo,function(){tor.querySelectorAll('.rmo-karta').forEach(function(k,i){k.style.transitionDelay=(i*0.07)+'s'})});
-rmo.querySelectorAll('.rmo-w').forEach(function(b){b.addEventListener('click',function(){tor.scrollBy({left:+b.dataset.k*362,behavior:'smooth'})})});
 function pochyl(sel,ile){if(spokoj){return}if(telefon){return}
  D.querySelectorAll(sel).forEach(function(k){
   k.addEventListener('mousemove',function(e){var r=k.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;k.style.transitionDelay='0s';k.style.transform='rotateY('+(x*ile)+'deg) rotateX('+(-y*ile)+'deg) translateY(-6px)'});
   k.addEventListener('mouseleave',function(){k.style.transform=''});
  })}
-pochyl('.rmo-karta',12);pochyl('.rmu-karta',14);
-
-/* --- DOM Z KLOCKÓW: przewijanie składa warstwy --- */
-(function(){var s=D.getElementById('rmd');if(spokoj){s.classList.add('gotowy');return}
-var L=s.querySelectorAll('[data-w]'),K=s.querySelectorAll('.rmd-kroki li'),bar=s.querySelector('.rmd-pasek i'),t=false;
-function ob(x){var c=1.4;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}
-function upd(){t=false;var r=s.getBoundingClientRect(),h=r.height-innerHeight,p=h>0?Math.min(1,Math.max(0,-r.top/h)):1,akt=-1;
-L.forEach(function(g){var i=+g.dataset.w,e=Math.min(1,Math.max(0,(p-.04-i*.17)/.15));g.style.transform='translateY('+(-(1-ob(e))*g.dataset.h).toFixed(1)+'px)';g.style.opacity=Math.min(1,e*2.5);if(e>.5){akt=i}});
-K.forEach(function(li,i){li.classList.toggle('on',i<=akt);li.classList.toggle('akt',i===akt)});
-bar.style.transform='scaleX('+p.toFixed(3)+')';s.classList.toggle('gotowy',p>.88);s.classList.toggle('start',akt<0)}
-W.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(upd)}},{passive:true});W.addEventListener('resize',upd);upd()})();
+pochyl('.rmu-karta',12);pochyl('.rm-about-modern .photo-card',10);
 
 /* --- USŁUGI i RAFAŁ: wejście przy każdym pokazaniu, wideo w pętli, pauza poza ekranem --- */
 powtarzaj(D.getElementById('rmu'),function(){D.querySelectorAll('.rmu-karta').forEach(function(k,i){k.style.transitionDelay=(i*0.08)+'s'})});
@@ -1417,6 +1632,113 @@ D.querySelectorAll('.rmf-karta').forEach(function(k){k.addEventListener('click',
 powtarzaj(D.getElementById('rmp'));
 D.querySelectorAll('.rmp-karta').forEach(function(k){k.addEventListener('click',function(){k.classList.toggle('otw')})});
 D.querySelectorAll('.rmz').forEach(function(z){powtarzaj(z)});
+
+
+/* ===== 07.12 wieczór: ruch w 3D ===== */
+var ruchy=[],czeka=false;
+function klatka(){czeka=false;ruchy.forEach(function(f){f()})}
+W.addEventListener('scroll',function(){if(!czeka){czeka=true;requestAnimationFrame(klatka)}},{passive:true});
+W.addEventListener('resize',function(){requestAnimationFrame(klatka)});
+function widoczny(el){var r=el.getBoundingClientRect();return r.bottom>-80?r.top<innerHeight+80:false}
+function kl(x,a,b){return Math.max(a,Math.min(b,x))}
+
+/* słowa nagłówków wjeżdżają w 3D */
+function rozbij(el,start){var i=start||0;
+ function idz(w){[].slice.call(w.childNodes).forEach(function(n){
+  if(n.nodeType===3){var cz=n.textContent.split(/(\s+)/),f=D.createDocumentFragment();
+   cz.forEach(function(c){if(!c){return}if(/^\s+$/.test(c)){f.appendChild(D.createTextNode(c));return}
+    var o=D.createElement('span');o.className='rm3w';var s=D.createElement('span');s.textContent=c;s.style.setProperty('--i',i);i++;o.appendChild(s);f.appendChild(o)});
+   w.replaceChild(f,n)}
+  else if(n.nodeType===1){if(n.tagName!=='BR'){idz(n)}}
+ })}
+ idz(el);return i}
+['.rmf-glowa h2','.rmo h2','.rmu h2','.rmb h2','.rmw h2','.rm-about-modern h2','.rm-social-premium h2','.rm-videos-carousel h2'].forEach(function(s){D.querySelectorAll(s).forEach(function(el){rozbij(el)})});
+var cyt=D.querySelector('.rm-about-modern blockquote');if(cyt){rozbij(cyt,10)}
+D.querySelectorAll('.rm-about-modern .tag,.rm-social-premium .social-card,.rm-videos-carousel .rm-v-item').forEach(function(el){var r=el.parentNode.children,i=[].indexOf.call(r,el);el.style.setProperty('--i',i)});
+
+/* karty odwracane: numer w tle, światło i pochylenie za kursorem, fala przy przewijaniu */
+var fk=[].slice.call(D.querySelectorAll('.rmf-karta'));
+D.querySelectorAll('.rmf-siatka').forEach(function(s){[].slice.call(s.children).forEach(function(k,i){var n=D.createElement('span');n.className='rmf-nr';n.setAttribute('aria-hidden','true');n.textContent='0'+(i+1);k.querySelector('.rmf-przod').appendChild(n)})});
+function ustawK(k){k.style.setProperty('--ry',(k._px||0).toFixed(2)+'deg');k.style.setProperty('--rx',((k._py||0)+(k._s||0)).toFixed(2)+'deg')}
+if(!spokoj){
+ fk.forEach(function(k){
+  k.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse'){return}var r=k.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;k._px=(x-.5)*22;k._py=-(y-.5)*18;k.style.setProperty('--mx',(x*100).toFixed(1)+'%');k.style.setProperty('--my',(y*100).toFixed(1)+'%');ustawK(k)});
+  k.addEventListener('pointerleave',function(){k._px=0;k._py=0;ustawK(k)});
+ });
+ ruchy.push(function(){var vh=innerHeight,sila=telefon?34:20;fk.forEach(function(k){if(!widoczny(k)){return}var r=k.getBoundingClientRect(),c=(r.top+r.height/2-vh/2)/vh;k._s=kl(c*sila,-16,22);ustawK(k)})});
+}
+
+/* oferty: sekcja stoi, przewijanie przesuwa karty w bok, karty obracają się w 3D */
+(function(){var s=D.getElementById('rmo'),tor=D.getElementById('rmoTor'),K=[].slice.call(tor.querySelectorAll('.rmo-karta')),nr=D.getElementById('rmoNr'),pas=s.querySelector('.rmo-pas i'),maxX=0,n=K.length;
+D.getElementById('rmoIle').textContent=(n<10?'0':'')+n;
+powtarzaj(s.querySelector('.rmo-przyklej'));
+if(spokoj){s.classList.add('rmo-zwykle');return}
+function wymiar(){maxX=Math.max(0,tor.offsetWidth-innerWidth);s.style.height=Math.round(innerHeight+maxX*1.15)+'px'}
+function upd(){var r=s.getBoundingClientRect();if(r.bottom<0){return}if(r.top>innerHeight){return}
+ var h=s.offsetHeight-innerHeight,p=h>0?kl(-r.top/h,0,1):0,x=-p*maxX,pol=innerWidth/2,naj=0,od=9;
+ tor.style.transform='translate3d('+x.toFixed(1)+'px,0,0)';
+ K.forEach(function(k,i){var c=k.offsetLeft+k.offsetWidth/2+x,d=kl((c-pol)/pol,-1.5,1.5),a=Math.abs(d);if(a<od){od=a;naj=i}
+  k.style.transform='rotateY('+(-d*24).toFixed(2)+'deg) translateZ('+(-a*150).toFixed(0)+'px) scale('+(1-a*.05).toFixed(3)+')';k.style.opacity=(1-a*.28).toFixed(3)});
+ nr.textContent=(naj<9?'0':'')+(naj+1);pas.style.transform='scaleX('+p.toFixed(3)+')'}
+s.querySelectorAll('.rmo-w').forEach(function(b){b.addEventListener('click',function(){W.scrollBy({top:+b.dataset.k*(maxX*1.15/Math.max(1,n-1)),behavior:'smooth'})})});
+s.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();W.scrollBy(0,e.deltaX*1.15)}},{passive:false});
+W.addEventListener('resize',wymiar);wymiar();ruchy.push(upd);upd();
+W.addEventListener('load',function(){wymiar();upd()});
+})();
+
+/* dom: przewijanie przekłada zdjęcia z budowy, od fundamentu do kluczy */
+(function(){var s=D.getElementById('rmd');if(spokoj){s.classList.add('gotowy');return}
+var F=[].slice.call(s.querySelectorAll('.rmd-foto')),K=s.querySelectorAll('.rmd-kroki li'),bar=s.querySelector('.rmd-pasek i'),st=s.querySelector('.rmd-stos'),sc=D.getElementById('rmdScena');
+function upd(){var r=s.getBoundingClientRect(),h=r.height-innerHeight,p=h>0?kl(-r.top/h,0,1):1;if(r.bottom<0){return}if(r.top>innerHeight){return}
+ var f=kl((p-.05)/.8,0,1)*4,akt=p<.04?-1:Math.round(f);
+ F.forEach(function(el,i){var d=i-f,t,o;
+  if(d<0){var a=Math.max(-1.3,d);t='translate3d(0,'+(a*120).toFixed(1)+'%,'+(-a*60).toFixed(0)+'px) rotateX('+(-a*50).toFixed(1)+'deg)';o=Math.max(0,1+a*2.6)}
+  else{t='translate3d(0,'+(-d*9).toFixed(1)+'%,'+(-d*150).toFixed(0)+'px)';o=Math.max(0,1-d*.2)}
+  el.style.transform=t;el.style.opacity=o.toFixed(3)});
+ K.forEach(function(li,i){li.classList.toggle('on',i<=akt);li.classList.toggle('akt',i===akt)});
+ bar.style.transform='scaleX('+p.toFixed(3)+')';s.classList.toggle('gotowy',p>.86);s.classList.toggle('start',akt<0)}
+sc.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse'){return}var r=sc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;st.style.setProperty('--ty',(-13+x*18).toFixed(1)+'deg');st.style.setProperty('--tx',(7-y*10).toFixed(1)+'deg')});
+sc.addEventListener('pointerleave',function(){st.style.setProperty('--ty','-13deg');st.style.setProperty('--tx','7deg')});
+ruchy.push(upd);upd()})();
+
+/* baza kupujących: zapytania krążą wokół oferty, pasujące świecą */
+(function(){var s=D.getElementById('rmb'),Z=[].slice.call(s.querySelectorAll('.rmb-zap')),n=Z.length,R=telefon?112:250,K=telefon?190:125,kat=0,gra=false,ile=D.getElementById('rmbIle');
+function rysuj(){Z.forEach(function(z,i){var a=i*360/n+kat,rad=a*Math.PI/180,c=Math.cos(rad);
+ z.style.transform='rotateY('+a.toFixed(2)+'deg) translateZ('+R+'px) rotateY('+(-a).toFixed(2)+'deg) translateY('+(c*K).toFixed(1)+'px)';
+ z.style.opacity=(0.45+0.55*(c+1)/2).toFixed(3)})}
+function petla(){if(!gra){return}kat-=0.12;rysuj();requestAnimationFrame(petla)}
+rysuj();
+powtarzaj(s,function(){if(spokoj){ile.textContent='3';return}gra=true;requestAnimationFrame(petla);var t0=null;ile.textContent='0';
+ function lic(t){if(!t0){t0=t}var q=Math.min(1,(t-t0)/1200);ile.textContent=Math.round(3*q);if(q<1){requestAnimationFrame(lic)}}setTimeout(function(){requestAnimationFrame(lic)},900)},function(){gra=false})})();
+
+/* współpraca: zdjęcie i film w 3D, ruch przy przewijaniu i za kursorem, film tylko na ekranie */
+(function(){var s=D.getElementById('rmw'),sc=D.getElementById('rmwScena'),w3=s.querySelector('.rmw-3d'),fv=s.querySelector('.rmw-film video');
+powtarzaj(sc,function(){if(spokoj){return}if(!fv.getAttribute('src')){fv.src=fv.dataset.src}var p=fv.play();if(p){p.catch(function(){})}},function(){fv.pause()});
+powtarzaj(s);
+if(spokoj){return}
+ruchy.push(function(){if(!widoczny(s)){return}var r=sc.getBoundingClientRect(),c=(r.top+r.height/2-innerHeight/2)/innerHeight;w3.style.setProperty('--wf',(c*-40).toFixed(1)+'px');w3.style.setProperty('--wv',(c*70).toFixed(1)+'px');if(!w3._mysz){w3.style.setProperty('--wy',(14-c*16).toFixed(1)+'deg')}});
+sc.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse'){return}w3._mysz=true;var r=sc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;w3.style.setProperty('--wy',(14+x*16).toFixed(1)+'deg');w3.style.setProperty('--wx',(4-y*10).toFixed(1)+'deg')});
+sc.addEventListener('pointerleave',function(){w3._mysz=false;w3.style.setProperty('--wx','4deg');klatka()})})();
+powtarzaj(D.getElementById('rmb').querySelector('.rmb-tekst'));
+
+/* usługi: zdjęcie przesuwa się w karcie (kursor albo przewijanie) */
+(function(){var U=[].slice.call(D.querySelectorAll('.rmu-karta'));if(spokoj){return}
+U.forEach(function(k){k.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse'){return}var r=k.getBoundingClientRect();k._m=true;k.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(3));k.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(3))});
+ k.addEventListener('pointerleave',function(){k._m=false;k.style.setProperty('--px',0)})});
+ruchy.push(function(){U.forEach(function(k){if(k._m){return}if(!widoczny(k)){return}var r=k.getBoundingClientRect(),c=(r.top+r.height/2-innerHeight/2)/innerHeight;k.style.setProperty('--py',kl(c*.9,-.5,.5).toFixed(3))})})})();
+
+/* wideo: fala 3D przy przewijaniu */
+(function(){var sek=D.querySelector('.rm-videos-carousel');if(!sek){return}var V=[].slice.call(sek.querySelectorAll('.rm-v-item')),vp=sek.querySelector('.rm-v-slider-viewport');if(spokoj){return}
+function upd(){if(!widoczny(sek)){return}var r=sek.getBoundingClientRect(),c=(r.top+r.height/2-innerHeight/2)/innerHeight,vr=vp.getBoundingClientRect(),sr=vr.left+vr.width/2;
+ V.forEach(function(v){var q=v.getBoundingClientRect(),d=kl((q.left+q.width/2-sr)/(vr.width/2),-1.3,1.3);v.style.setProperty('--vy',(-d*16).toFixed(2)+'deg');v.style.setProperty('--vx',kl(c*26,-10,18).toFixed(2)+'deg')})}
+ruchy.push(upd);vp.addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});
+var wr=sek.closest('.rmz');powtarzaj(sek.querySelector('.rm-v-slider-wrapper'),function(){setTimeout(function(){V.forEach(function(v){v.style.transitionDelay='0s'})},1600)},function(){V.forEach(function(v){v.style.transitionDelay=''})});
+upd()})();
+
+/* panorama: ekran kładzie się płasko, gdy jest na środku ekranu */
+(function(){var s=D.getElementById('rmz'),e=s.querySelector('.rmz-ekran');if(spokoj){return}
+ruchy.push(function(){if(!widoczny(s)){return}var r=e.getBoundingClientRect(),c=(r.top+r.height/2-innerHeight/2)/innerHeight;e.style.setProperty('--pr',kl(c*42,-10,32).toFixed(2)+'deg');e.style.setProperty('--ps',(1-Math.min(.12,Math.abs(c)*.16)).toFixed(3))});
+klatka()})();
 
 /* --- animacja Rafała w sekcji agencji: gra tylko na ekranie --- */
 var rav=D.querySelector('.rma-wideo'),raz=rav.parentNode;
