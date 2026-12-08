@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Kontakt · podgląd v2 · Biuro RM Nieruchomości</title>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap">
 <style>
 /* ===== KONTAKT RM v2: start ===== */
 .rk,.rk *{box-sizing:border-box}
@@ -36,6 +36,9 @@
 .rk-sygnal:nth-of-type(2){animation-delay:1.2s}.rk-sygnal:nth-of-type(3){animation-delay:2.4s}
 @keyframes rksyg{0%{transform:scale(.2);opacity:.9}100%{transform:scale(9);opacity:0}}
 .rk-baza{fill:var(--m)}
+.rk-elblag{fill:var(--m);font:700 24px 'Clash Display',sans-serif;letter-spacing:.3px;opacity:0;transition:opacity .8s .3s}
+.rk-hero.gra .rk-elblag{opacity:1}
+@media (min-width:1025px){.rk-wiz{align-self:end;margin-top:200px}}
 .rk-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(6,26,20,.92) 0%,rgba(6,26,20,.55) 40%,rgba(6,26,20,0) 70%),linear-gradient(0deg,rgba(6,26,20,.7),transparent 30%)}
 .rk-hero-in{width:100%;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1fr 470px;gap:40px;align-items:center}
 .rk-hero .rk-nad{color:var(--m)}
@@ -57,7 +60,7 @@
 .rk-wiz-karta{all:unset;display:block;cursor:pointer;position:relative;width:100%;aspect-ratio:1.7/1;transform-style:preserve-3d;transform:rotateX(var(--rx,8deg)) rotateY(calc(var(--ry,-16deg) + var(--fl,0deg)));transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .rk-wiz-karta[aria-pressed="true"]{--fl:180deg}
 .rk-wiz-str{position:absolute;inset:0;border-radius:22px;padding:30px 32px;display:flex;flex-direction:column;-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden;transition:visibility 0s linear .45s}
-.rk-wiz-przod{background:linear-gradient(135deg,#1c5c48 0%,#0F3B2E 45%,#08241b 100%);color:#fff;box-shadow:0 50px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(159,232,212,.25)}
+.rk-wiz-przod{background:linear-gradient(135deg,#17594a 0%,#0c4a42 45%,#07302a 100%);color:#fff;box-shadow:0 50px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(159,232,212,.25)}
 .rk-wiz-tyl{background:#fff;color:#0b2e23;transform:rotateY(180deg);visibility:hidden;box-shadow:0 50px 90px rgba(0,0,0,.45)}
 .rk-wiz-karta[aria-pressed="true"] .rk-wiz-tyl{visibility:visible}
 .rk-wiz-karta[aria-pressed="true"] .rk-wiz-przod{visibility:hidden}
@@ -72,8 +75,15 @@
 .rk-wiz-hint::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--m);animation:rkkr 1.8s infinite}
 @keyframes rkkr{0%{box-shadow:0 0 0 0 rgba(159,232,212,.7)}70%{box-shadow:0 0 0 8px rgba(159,232,212,0)}100%{box-shadow:0 0 0 0 rgba(159,232,212,0)}}
 .rk-wiz-tyl small{font:700 10.5px Inter;letter-spacing:2px;text-transform:uppercase;color:#1f6b52}
-.rk-wiz-tyl a{display:block;font:600 26px 'Clash Display',sans-serif;margin:4px 0 14px}
-.rk-wiz-tyl a.mail{font-size:19px;word-break:break-all}
+.rk-wiz-tyl a{display:block;font:600 24px 'Clash Display',sans-serif;margin:3px 0 10px}
+.rk-adr2{display:block;font-size:14px;margin:3px 0 0;color:#10241c}
+.rk-logo-img{width:62%;height:auto;display:block}
+.rk-haslo{margin-top:auto;font:italic 500 clamp(24px,2.3vw,34px)/1 'Cormorant Garamond',Georgia,serif;color:#fff;letter-spacing:.2px}
+.rk-haslo b{font-weight:600;color:#b9e3d3;font-size:1.12em}
+.rk-kreska{display:block;width:54px;height:2px;background:#9FE8D4;opacity:.8;margin:12px 0 10px;transform-origin:0 50%;transform:scaleX(0);transition:transform .8s 1.2s cubic-bezier(.2,.8,.2,1)}
+.rk-hero.gra .rk-kreska{transform:none}
+.rk-motto{font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.8)}
+.rk-wiz-tyl a.mail{font-size:18px;word-break:break-all}
 .rk-wiz-tyl .rk-podp{margin-top:auto;font-size:12.5px;color:#4b6159}
 .rk-wiz-cien{height:40px;margin:14px 10% 0;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.45),transparent 70%);filter:blur(10px);animation:rkcien 6s ease-in-out infinite}
 @keyframes rkcien{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(.86);opacity:.5}}
@@ -159,6 +169,10 @@
  .rk-hero::after{background:linear-gradient(180deg,rgba(6,26,20,.85) 0%,rgba(6,26,20,.5) 45%,rgba(6,26,20,.85) 100%)}
  .rk-mapa{inset:0 -40% 0 -10%;transform:none}
  .rk-miasto text{display:none}
+ .rk-elblag{font-size:28px;transform:translate(-4px,32px)}
+ .rk-logo-img{width:70%}
+ .rk-haslo{font-size:25px}
+ .rk-motto{font-size:11px}
  .rk-dane{font-size:15px}
  .rk-wiz-str{padding:22px}
  .rk-logo b{width:42px;height:42px;font-size:19px}.rk-logo span{font-size:15px}
@@ -183,7 +197,7 @@ body{margin:0}
 </style>
 </head>
 <body>
-<div class="makieta-info">Kontakt · podgląd v2</div>
+<div class="makieta-info">Kontakt · podgląd v3</div>
 <div class="rk" id="rk">
 
 <!-- ================= HERO: mapa zasięgu + wizytówka ================= -->
@@ -200,6 +214,7 @@ body{margin:0}
    <g id="rkMiasta"></g>
    <circle class="rk-sygnal" cx="569" cy="333" r="12"/><circle class="rk-sygnal" cx="569" cy="333" r="12"/><circle class="rk-sygnal" cx="569" cy="333" r="12"/>
    <circle class="rk-baza" cx="569" cy="333" r="9"/>
+   <text class="rk-elblag" x="552" y="312" text-anchor="end">Elbląg</text>
   </svg>
  </div>
  <div class="rk-hero-in">
@@ -218,12 +233,15 @@ body{margin:0}
     <button class="rk-wiz-karta" id="rkKarta" type="button" aria-pressed="false" aria-label="Wizytówka biura, kliknij, aby odwrócić">
      <span class="rk-wiz-str rk-wiz-przod">
       <span class="rk-wiz-hint">Odwróć</span>
-      <span class="rk-logo"><b>RM</b><span>Biuro<small>Nieruchomości</small></span></span>
-      <span class="rk-adr"><b>Biuro RM Nieruchomości</b><br>Szarych Szeregów 2c<br>82-300 Elbląg</span>
+      <img class="rk-logo-img" src="media/logo-biale.png" alt="Biuro RM Nieruchomości">
+      <span class="rk-haslo"><b>R</b>ealizujemy <b>M</b>arzenia</span>
+      <span class="rk-kreska"></span>
+      <span class="rk-motto">Pracuję na wyłączność,<br>bo biorę pełną odpowiedzialność za wynik.</span>
      </span>
      <span class="rk-wiz-str rk-wiz-tyl">
       <small>Telefon</small><a href="tel:+48668169986">668 169 986</a>
       <small>E-mail</small><a class="mail" href="mailto:biuro@rmnieruchomosci.pl">biuro@rmnieruchomosci.pl</a>
+      <small>Biuro</small><span class="rk-adr2">Szarych Szeregów 2c, 82-300 Elbląg</span>
       <span class="rk-podp">Rafał Lenart, Założyciel Biura RM Nieruchomości</span>
      </span>
     </button>
