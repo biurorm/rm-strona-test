@@ -4,273 +4,338 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Kontakt · podgląd · Biuro RM Nieruchomości</title>
+<title>Kontakt · podgląd v2 · Biuro RM Nieruchomości</title>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-/* ===== KONTAKT RM: start ===== */
+/* ===== KONTAKT RM v2: start ===== */
 .rk,.rk *{box-sizing:border-box}
-.rk{--c:#0b2e23;--z:#0F3B2E;--j:#9FD3B8;--m:#9FE8D4;font-family:Inter,system-ui,sans-serif;color:#10241c;background:#f4f7f5;overflow-x:clip}
+.rk{--c:#0b2e23;--z:#0F3B2E;--j:#9FD3B8;--m:#9FE8D4;font-family:Inter,system-ui,sans-serif;color:#10241c;background:#f4f7f5}
 .rk a{color:inherit;text-decoration:none}
-.rk h1,.rk h2,.rk h3{font-family:'Clash Display',sans-serif;font-weight:700;letter-spacing:-.02em;margin:0}
-.rk-nad{display:inline-flex;align-items:center;gap:10px;font:700 12px Inter;letter-spacing:2.4px;text-transform:uppercase;color:#1f6b52}
+.rk h1,.rk h2{font-family:'Clash Display',sans-serif;font-weight:700;letter-spacing:-.02em;margin:0}
+.rk-nad{display:inline-flex;align-items:center;gap:12px;font:700 11px Inter;letter-spacing:2.6px;text-transform:uppercase;color:#1f6b52}
 .rk-nad::before{content:"";width:22px;height:2px;background:currentColor}
 
-/* --- HERO --- */
-.rk-hero{position:relative;min-height:min(100svh,920px);display:flex;align-items:center;padding:120px 24px 90px;color:#fff;isolation:isolate;overflow:hidden;perspective:1600px}
-.rk-hero video,.rk-hero .rk-tlo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.06)}
-.rk-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(6,26,20,.92) 0%,rgba(8,36,27,.78) 45%,rgba(8,36,27,.35) 100%),linear-gradient(180deg,rgba(6,26,20,.5),rgba(6,26,20,0) 30%,rgba(6,26,20,0) 70%,rgba(6,26,20,.85))}
-.rk-hero-in{width:100%;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
+/* litery: z rozmycia do ostrości, każda osobno */
+.rk-lit{display:inline-block;opacity:0;filter:blur(12px);transform:translateY(.45em) rotateX(-70deg);transform-origin:50% 100%;transition:opacity .7s,filter .8s,transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*.035s)}
+.gra .rk-lit{opacity:1;filter:none;transform:none}
+
+/* ---------- HERO: mapa zasięgu + wizytówka ---------- */
+.rk-hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 70% 40%,#174a3b 0%,#0b2e23 45%,#061a14 100%);color:#fff;padding:120px 24px 110px;min-height:min(100svh,880px);display:flex;align-items:center;isolation:isolate}
+.rk-mapa{position:absolute;inset:-4%;z-index:-1;transform:translate3d(calc(var(--mx,0px) + 8vw),calc(var(--my,0px) - 12vh),0);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.rk-mapa svg{width:100%;height:100%;display:block}
+.rk-kropki{opacity:.18}
+.rk-zalew{fill:url(#rkWoda);opacity:.55}
+.rk-linia{fill:none;stroke:var(--m);stroke-width:1.4;stroke-linecap:round;stroke-dasharray:var(--d);stroke-dashoffset:var(--d);opacity:.55;transition:stroke-dashoffset 1.4s cubic-bezier(.6,0,.2,1)}
+.rk-hero.gra .rk-linia{stroke-dashoffset:0}
+.rk-miasto circle{fill:#fff;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.rk-miasto text{fill:rgba(255,255,255,.75);font:600 15px Inter;opacity:0;transition:opacity .6s}
+.rk-hero.gra .rk-miasto circle{transform:none}
+.rk-hero.gra .rk-miasto text{opacity:1}
+.rk-sygnal{fill:none;stroke:var(--m);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:rksyg 3.6s cubic-bezier(.2,.6,.3,1) infinite;opacity:0}
+.rk-sygnal:nth-of-type(2){animation-delay:1.2s}.rk-sygnal:nth-of-type(3){animation-delay:2.4s}
+@keyframes rksyg{0%{transform:scale(.2);opacity:.9}100%{transform:scale(9);opacity:0}}
+.rk-baza{fill:var(--m)}
+.rk-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(6,26,20,.92) 0%,rgba(6,26,20,.55) 40%,rgba(6,26,20,0) 70%),linear-gradient(0deg,rgba(6,26,20,.7),transparent 30%)}
+.rk-hero-in{width:100%;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1fr 470px;gap:40px;align-items:center}
 .rk-hero .rk-nad{color:var(--m)}
-.rk-hero h1{font-size:clamp(34px,4.6vw,64px);line-height:1.02;margin:18px 0 18px}
-.rk-hero h1 .hl{color:var(--j)}
-.rk-hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
-.rk-hero h1 .ln>span{display:block;transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-.rk-hero.gra h1 .ln>span{transform:none}
-.rk-hero.gra h1 .ln:nth-child(2)>span{transition-delay:.12s}
-.rk-lead{font-size:18px;line-height:1.6;color:rgba(255,255,255,.82);max-width:560px;margin:0 0 34px;opacity:0;transform:translateY(16px);transition:opacity .8s .3s,transform .8s .3s}
-.rk-hero.gra .rk-lead{opacity:1;transform:none}
+.rk-hero h1{font-size:clamp(64px,11vw,168px);line-height:.9;margin:22px 0 26px;perspective:600px}
+.rk-dane{display:flex;flex-direction:column;gap:10px;font-size:17px;color:rgba(255,255,255,.8)}
+.rk-dane a{display:inline-flex;align-items:center;gap:12px;width:max-content;max-width:100%;opacity:0;transform:translateX(-24px);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1),color .2s}
+.rk-hero.gra .rk-dane>*{opacity:1;transform:none}
+.rk-hero.gra .rk-dane>*:nth-child(1){transition-delay:.55s}.rk-hero.gra .rk-dane>*:nth-child(2){transition-delay:.7s}.rk-hero.gra .rk-dane>*:nth-child(3){transition-delay:.85s}
+.rk-dane a:hover{color:var(--m)}
+.rk-dane i{width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:rgba(159,232,212,.14);border:1px solid rgba(159,232,212,.3);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px}
+.rk-zasieg{margin:28px 0 0;font-size:13px;letter-spacing:.3px;color:rgba(255,255,255,.55);opacity:0;transition:opacity .8s 1.6s}
+.rk-hero.gra .rk-zasieg{opacity:1}
 
-/* kafelki kontaktu */
-.rk-kafle{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;perspective:1200px}
-.rk-kafel{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px 22px 20px;border-radius:20px;background:linear-gradient(140deg,rgba(255,255,255,.13),rgba(255,255,255,.04));border:1px solid rgba(159,232,212,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 30px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.14);transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(var(--tz,0px));transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s,opacity .8s;opacity:0}
-.rk-hero.gra .rk-kafel{opacity:1}
-.rk-hero.gra .rk-kafel:nth-child(2){transition-delay:0s,0s,0s,.12s}
-.rk-hero.gra .rk-kafel:nth-child(3){transition-delay:0s,0s,0s,.24s}
-.rk-kafel::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--gx,30%) var(--gy,0%),rgba(255,255,255,.16),transparent 50%)}
-.rk-kafel:hover{--tz:24px;border-color:var(--m);background:linear-gradient(140deg,rgba(255,255,255,.18),rgba(255,255,255,.06))}
-.rk-ik{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--m);color:#061a14;margin-bottom:10px;transform:translateZ(30px)}
-.rk-ik svg{width:22px;height:22px}
-.rk-kafel:first-child .rk-ik{animation:rkdzwon 3.2s infinite}
-@keyframes rkdzwon{0%,80%,100%{transform:translateZ(30px) rotate(0)}84%{transform:translateZ(30px) rotate(-14deg)}88%{transform:translateZ(30px) rotate(12deg)}92%{transform:translateZ(30px) rotate(-8deg)}96%{transform:translateZ(30px) rotate(4deg)}}
-.rk-kafel small{font:700 11px Inter;letter-spacing:1.6px;text-transform:uppercase;color:var(--m);transform:translateZ(20px)}
-.rk-kafel b{font:600 20px/1.2 'Clash Display',sans-serif;transform:translateZ(26px);word-break:break-word}
-.rk-kafel span{font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.7);transform:translateZ(14px)}
+/* wizytówka 3D */
+.rk-wiz{perspective:1400px;opacity:0;transform:translate3d(120px,-60px,0) rotate(14deg);transition:opacity .9s .25s,transform 1.3s .25s cubic-bezier(.2,.9,.25,1.05)}
+.rk-hero.gra .rk-wiz{opacity:1;transform:none}
+.rk-wiz-plyw{animation:rkplyw 6s ease-in-out infinite}
+@keyframes rkplyw{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.rk-wiz-karta{all:unset;display:block;cursor:pointer;position:relative;width:100%;aspect-ratio:1.7/1;transform-style:preserve-3d;transform:rotateX(var(--rx,8deg)) rotateY(calc(var(--ry,-16deg) + var(--fl,0deg)));transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.rk-wiz-karta[aria-pressed="true"]{--fl:180deg}
+.rk-wiz-str{position:absolute;inset:0;border-radius:22px;padding:30px 32px;display:flex;flex-direction:column;-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden;transition:visibility 0s linear .45s}
+.rk-wiz-przod{background:linear-gradient(135deg,#1c5c48 0%,#0F3B2E 45%,#08241b 100%);color:#fff;box-shadow:0 50px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(159,232,212,.25)}
+.rk-wiz-tyl{background:#fff;color:#0b2e23;transform:rotateY(180deg);visibility:hidden;box-shadow:0 50px 90px rgba(0,0,0,.45)}
+.rk-wiz-karta[aria-pressed="true"] .rk-wiz-tyl{visibility:visible}
+.rk-wiz-karta[aria-pressed="true"] .rk-wiz-przod{visibility:hidden}
+.rk-wiz-str::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) var(--gl,45%),transparent calc(var(--gl,45%) + 14%))}
+.rk-logo{display:flex;align-items:center;gap:12px}
+.rk-logo b{width:50px;height:50px;border:2px solid currentColor;border-radius:8px;display:flex;align-items:center;justify-content:center;font:700 22px 'Clash Display',sans-serif;letter-spacing:-1px}
+.rk-logo span{font:700 18px/1.05 'Clash Display',sans-serif;letter-spacing:.5px;text-transform:uppercase}
+.rk-logo span small{display:block;font:500 11px Inter;letter-spacing:2.4px;opacity:.75}
+.rk-wiz-przod .rk-adr{margin-top:auto;font-size:14px;line-height:1.55;color:rgba(255,255,255,.78)}
+.rk-wiz-przod .rk-adr b{color:#fff;font-weight:600}
+.rk-wiz-hint{position:absolute;right:22px;top:24px;font:600 10.5px Inter;letter-spacing:1.6px;text-transform:uppercase;color:var(--m);display:flex;align-items:center;gap:6px}
+.rk-wiz-hint::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--m);animation:rkkr 1.8s infinite}
+@keyframes rkkr{0%{box-shadow:0 0 0 0 rgba(159,232,212,.7)}70%{box-shadow:0 0 0 8px rgba(159,232,212,0)}100%{box-shadow:0 0 0 0 rgba(159,232,212,0)}}
+.rk-wiz-tyl small{font:700 10.5px Inter;letter-spacing:2px;text-transform:uppercase;color:#1f6b52}
+.rk-wiz-tyl a{display:block;font:600 26px 'Clash Display',sans-serif;margin:4px 0 14px}
+.rk-wiz-tyl a.mail{font-size:19px;word-break:break-all}
+.rk-wiz-tyl .rk-podp{margin-top:auto;font-size:12.5px;color:#4b6159}
+.rk-wiz-cien{height:40px;margin:14px 10% 0;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.45),transparent 70%);filter:blur(10px);animation:rkcien 6s ease-in-out infinite}
+@keyframes rkcien{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(.86);opacity:.5}}
 
-/* karta Rafała */
-.rk-rafal{position:relative;transform-style:preserve-3d;transform:rotateY(var(--ry,-10deg)) rotateX(var(--rx,4deg));transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity 1s .2s;opacity:0}
-.rk-hero.gra .rk-rafal{opacity:1}
-.rk-rafal-foto{border-radius:26px;overflow:hidden;aspect-ratio:3/4;background:#0b2e23;box-shadow:0 50px 100px rgba(0,0,0,.55),0 0 0 1px rgba(159,232,212,.25)}
-.rk-rafal-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
-.rk-podpis{position:absolute;left:-26px;bottom:34px;transform:translateZ(70px);background:#fff;color:#0b2e23;border-radius:18px;padding:14px 18px;box-shadow:0 24px 50px rgba(0,0,0,.35);max-width:260px}
-.rk-podpis b{display:block;font:700 17px 'Clash Display',sans-serif}
-.rk-podpis span{font-size:12.5px;color:#3e5a50}
-.rk-ocena{position:absolute;right:-18px;top:30px;transform:translateZ(90px);background:var(--m);color:#061a14;border-radius:999px;padding:10px 16px;font:700 13px Inter;box-shadow:0 20px 40px rgba(0,0,0,.35);white-space:nowrap}
-.rk-ocena i{font-style:normal;color:#b8860b;letter-spacing:1px}
+/* ---------- SKONTAKTUJ SIĘ, JEŚLI ---------- */
+.rk-jesli{padding:120px 24px 110px;background:#fff}
+.rk-jesli-in{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:380px 1fr;gap:70px;align-items:center}
+.rk-foto{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:768/1100;background:#e7efeb;clip-path:inset(100% 0 0 0 round 24px);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1)}
+.rk-jesli.gra .rk-foto{clip-path:inset(0 0 0 0 round 24px)}
+.rk-foto img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;object-position:50% 20%;transform:translateY(var(--par,0px)) scale(1.12);transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.rk-jesli.gra .rk-foto img{transform:translateY(var(--par,0px)) scale(1)}
+.rk-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(11,46,35,.35))}
+.rk-jesli h2{font-size:clamp(30px,3.4vw,44px);line-height:1.08;color:#0d382b;margin:18px 0 34px;perspective:600px}
+.rk-lista{position:relative;list-style:none;margin:0 0 34px;padding:0 0 0 38px}
+.rk-lista::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:#e3ece7}
+.rk-lista::after{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(#0d382b,#1f6b52);transform-origin:50% 0;transform:scaleY(var(--lp,0))}
+.rk-lista li{position:relative;font-size:16px;line-height:1.65;color:#5a6662;margin-bottom:22px;opacity:.25;filter:blur(3px);transform:translateX(30px);transition:opacity .7s,filter .7s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rk-lista li.on{opacity:1;filter:none;transform:none}
+.rk-lista li::before{content:"";position:absolute;left:-37px;top:6px;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid #cfdcd5;transition:border-color .4s,background .4s,box-shadow .4s;z-index:1}
+.rk-lista li.on::before{border-color:#0d382b;background:var(--m);box-shadow:0 0 0 6px rgba(159,232,212,.35)}
+.rk-lista li strong{color:#0d382b;font-weight:700}
+.rk-stopka{border-top:1px solid #eef1f0;padding-top:26px;color:#5a6662;font-size:16px;line-height:1.6;opacity:0;transform:translateY(20px);transition:opacity .8s .3s,transform .8s .3s}
+.rk-stopka.on{opacity:1;transform:none}
+.rk-mag{position:relative;display:inline-flex;align-items:center;gap:14px;margin-top:18px;padding:16px 26px 16px 16px;border-radius:999px;background:#0d382b;color:#fff!important;font:700 17px Inter;transform:translate3d(var(--bx,0),var(--by,0),0);transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s}
+.rk-mag:hover{background:#1f6250}
+.rk-mag i{position:relative;width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:var(--m);color:#061a14;display:flex;align-items:center;justify-content:center;font-style:normal}
+.rk-mag i::before,.rk-mag i::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--m);animation:rkfala 2.4s infinite;opacity:0}
+.rk-mag i::after{animation-delay:1.2s}
+@keyframes rkfala{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.1);opacity:0}}
+.rk-mag svg{width:19px;height:19px;animation:rkdzw 2.4s infinite}
+@keyframes rkdzw{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-16deg)}80%{transform:rotate(14deg)}85%{transform:rotate(-10deg)}90%{transform:rotate(6deg)}}
 
-/* --- Z CZYM PRZYCHODZISZ: karty odwracane --- */
-.rk-temat{padding:110px 24px 90px}
-.rk-glowa{max-width:1240px;margin:0 auto 44px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
-.rk-glowa h2{font-size:clamp(30px,3.6vw,48px);line-height:1.05;color:#0b2e23;margin-top:14px;max-width:720px}
-.rk-glowa p{max-width:380px;color:#4b6159;line-height:1.6;margin:0}
-.rk-karty{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;perspective:1400px}
-.rk-karta{all:unset;box-sizing:border-box;display:block;height:330px;cursor:pointer;perspective:1200px;opacity:0;transform:translate3d(0,80px,-260px) rotateX(-45deg) rotateY(var(--ey,0deg));transform-origin:50% 100%;transition:opacity .8s,transform 1.1s cubic-bezier(.2,.85,.25,1.08)}
-.rk-karta:nth-child(1){--ey:-18deg}.rk-karta:nth-child(3){--ey:18deg}
-.rk-temat.gra .rk-karta{opacity:1;transform:none}
-.rk-temat.gra .rk-karta:nth-child(2){transition-delay:.1s}
-.rk-temat.gra .rk-karta:nth-child(3){transition-delay:.2s}
-.rk-srodek{position:relative;display:block;width:100%;height:100%;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(calc(var(--ry,0deg) + var(--fl,0deg))) translateZ(var(--tz,0px));transition:transform .75s cubic-bezier(.2,.8,.2,1)}
-.rk-karta:hover{--tz:22px}
-.rk-karta[aria-expanded="true"]{--fl:180deg}
-.rk-przod,.rk-tyl{position:absolute;inset:0;border-radius:22px;padding:30px;display:flex;flex-direction:column;-webkit-backface-visibility:hidden;backface-visibility:hidden}
-.rk-przod{background:#fff;border:1px solid rgba(15,23,42,.08);box-shadow:0 20px 50px rgba(11,46,35,.08);transform:translateZ(1px)}
-.rk-przod,.rk-tyl{transition:visibility 0s linear .3s,box-shadow .3s,border-color .3s}
-.rk-tyl{visibility:hidden}
-.rk-karta[aria-expanded="true"] .rk-tyl{visibility:visible}
-.rk-karta[aria-expanded="true"] .rk-przod{visibility:hidden}
-.rk-karta:hover .rk-przod{border-color:#0F3B2E;box-shadow:0 40px 80px rgba(11,46,35,.16)}
-.rk-tyl{background:linear-gradient(140deg,#0F3B2E,#061a14);color:#fff;transform:rotateY(180deg) translateZ(1px);box-shadow:0 40px 80px rgba(11,46,35,.3)}
-.rk-nr{position:absolute;right:22px;top:58px;font:700 110px/1 'Clash Display',sans-serif;color:rgba(15,59,46,.05);pointer-events:none}
-.rk-lab{font:700 11px Inter;letter-spacing:2px;text-transform:uppercase;color:#1f6b52;display:flex;justify-content:space-between;align-items:center}
-.rk-plus{width:30px;height:30px;border-radius:50%;border:1px solid #cfdcd5;position:relative;transition:transform .4s}
-.rk-plus::before,.rk-plus::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:#0b2e23;transform:translate(-50%,-50%)}
-.rk-plus::after{transform:translate(-50%,-50%) rotate(90deg)}
-.rk-karta:hover .rk-plus{transform:rotate(90deg)}
-.rk-przod b{font:600 26px/1.15 'Clash Display',sans-serif;color:#0b2e23;margin-top:auto}
-.rk-przod small{font-size:13px;color:#7a8f87;margin-top:12px}
-.rk-tyl .rk-lab{color:var(--m)}
-.rk-tyl p{font-size:15.5px;line-height:1.6;color:rgba(255,255,255,.85);margin:16px 0 0}
-.rk-cta{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;background:var(--m);color:#061a14!important;font:700 14px Inter;padding:12px 18px;border-radius:999px;transition:transform .25s}
-.rk-cta:hover{transform:translateX(4px)}
+/* ---------- PANORAMA: otwiera się kołem ---------- */
+.rk-pano{position:relative;padding:40px 24px 120px;background:linear-gradient(180deg,#fff,#f4f7f5)}
+.rk-pano-glowa{max-width:1200px;margin:0 auto 26px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.rk-pano-glowa h2{font-size:clamp(26px,2.8vw,36px);color:#0d382b;margin-top:12px;perspective:600px}
+.rk-pano-glowa p{margin:0;color:#5a6662;font-size:14.5px}
+.rk-okno{position:relative;max-width:1200px;margin:0 auto;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#0b2e23;clip-path:circle(var(--kr,12%) at 50% 50%);box-shadow:0 40px 90px rgba(11,46,35,.25)}
+.rk-okno iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.rk-okno-znak{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:110px;height:110px;border-radius:50%;background:var(--m);color:#061a14;display:flex;align-items:center;justify-content:center;font:700 24px 'Clash Display',sans-serif;pointer-events:none;opacity:var(--zo,1)}
 
-/* --- PANORAMA BIURA --- */
-.rk-pano{padding:40px 24px 110px;background:linear-gradient(180deg,#f4f7f5,#fff)}
-.rk-pano .rk-glowa{margin-bottom:34px}
-.rk-scena{max-width:1240px;margin:0 auto;perspective:1800px}
-.rk-ekran{position:relative;aspect-ratio:16/8;border-radius:26px;overflow:hidden;background:#0b2e23;box-shadow:0 60px 120px rgba(11,46,35,.3),0 0 0 1px rgba(15,59,46,.12);transform:rotateX(var(--pr,22deg)) scale(var(--ps,.94));transform-origin:50% 100%;transition:transform .2s linear}
-.rk-ekran iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.rk-ekran .rk-zaslona{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(ellipse at center,rgba(6,26,20,.15),rgba(6,26,20,.6));transition:opacity .4s;color:#fff;cursor:pointer;border:0;width:100%;font:inherit}
-.rk-zaslona i{width:84px;height:84px;border-radius:50%;background:var(--m);display:flex;align-items:center;justify-content:center;color:#061a14;font:700 22px 'Clash Display',sans-serif;font-style:normal;box-shadow:0 0 0 0 rgba(159,232,212,.6);animation:rkpuls 2.2s infinite}
-@keyframes rkpuls{70%{box-shadow:0 0 0 22px rgba(159,232,212,0)}100%{box-shadow:0 0 0 0 rgba(159,232,212,0)}}
-.rk-zaslona b{font:600 22px 'Clash Display',sans-serif}
-.rk-zaslona span{font-size:14px;opacity:.8}
-.rk-adres{max-width:1240px;margin:26px auto 0;display:flex;flex-wrap:wrap;gap:12px}
-.rk-chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #dbe7e1;border-radius:999px;padding:10px 16px;font:600 14px Inter;color:#0b2e23;transition:border-color .2s,transform .2s}
-.rk-chip:hover{border-color:#0b2e23;transform:translateY(-2px)}
-
-/* --- FORMULARZ (podgląd; na żywo ten sam wygląd dostaje formularz ASARI) --- */
-.rk-form-sek{padding:100px 24px;background:radial-gradient(ellipse at 20% 0%,#1f6250 0%,#0b2e23 45%,#061a14 100%);color:#fff}
-.rk-form-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:start}
-.rk-form-sek .rk-nad{color:var(--m)}
-.rk-form-sek h2{font-size:clamp(30px,3.4vw,44px);line-height:1.06;margin:14px 0 16px}
-.rk-form-sek p{color:rgba(255,255,255,.75);line-height:1.6}
-.rk-form{background:#fff;color:#10241c;border-radius:24px;padding:30px;box-shadow:0 50px 100px rgba(0,0,0,.4);display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.rk-form label{display:flex;flex-direction:column;gap:6px;font:600 12.5px Inter;color:#3e5a50}
-.rk-form input,.rk-form textarea{font:500 15px Inter;color:#10241c;border:1px solid #d6e2dc;border-radius:12px;padding:13px 14px;background:#f7faf8;outline:0;transition:border-color .2s,box-shadow .2s}
-.rk-form input:focus,.rk-form textarea:focus{border-color:#0F3B2E;box-shadow:0 0 0 4px rgba(159,232,212,.45);background:#fff}
+/* ---------- podgląd części z szablonu ASARI (na żywo: prawdziwe oddziały, mapa i formularz z tym wyglądem) ---------- */
+.rk-asari{padding:0 24px 110px;background:#f4f7f5}
+.rk-oddz{max-width:1200px;margin:0 auto 26px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;background:#fff;border-radius:22px;padding:30px 36px;box-shadow:0 20px 50px rgba(11,46,35,.08);border:1px solid #e3ece7;opacity:0;transform:perspective(900px) rotateX(18deg) translateY(40px);transition:opacity .8s,transform 1s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.rk-asari.gra .rk-oddz{opacity:1;transform:none}
+.rk-oddz:hover{box-shadow:0 34px 70px rgba(11,46,35,.14)}
+.rk-oddz b{font:700 22px 'Clash Display',sans-serif;color:#0d382b}
+.rk-oddz p{margin:6px 0 0;color:#5a6662}
+.rk-oddz div:last-child{text-align:right;font-weight:700;color:#0d382b;line-height:1.7}
+.rk-mapa-ph{max-width:1200px;margin:0 auto;height:420px;border-radius:22px;overflow:hidden;position:relative;background:#dfe9e4 repeating-linear-gradient(45deg,#e6efea 0 18px,#dfe9e4 18px 36px);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#5a6662;font:600 14px Inter;box-shadow:0 30px 70px rgba(11,46,35,.12)}
+.rk-form-sek{padding:110px 24px;background:#0b2e23;color:#fff;position:relative;overflow:hidden}
+.rk-form-sek::before{content:"";position:absolute;width:900px;height:900px;left:50%;top:-450px;margin-left:-450px;border-radius:50%;background:radial-gradient(circle,rgba(159,232,212,.18),transparent 60%);animation:rkoddech 8s ease-in-out infinite alternate}
+@keyframes rkoddech{from{transform:scale(.9)}to{transform:scale(1.15)}}
+.rk-form-sek h4{position:relative;text-align:center;font:700 12px Inter;letter-spacing:2.6px;text-transform:uppercase;color:var(--m);margin:0 0 12px}
+.rk-form-sek h2{position:relative;text-align:center;font-size:clamp(30px,3.6vw,46px);margin:0 0 44px;perspective:600px}
+.rk-form{position:relative;max-width:820px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:18px 22px}
+.rk-pole{position:relative}
+.rk-pole input,.rk-pole textarea{width:100%;font:500 16px Inter;color:#fff;background:rgba(255,255,255,.05);border:1px solid rgba(159,232,212,.25);border-radius:14px;padding:24px 16px 10px;outline:0;transition:border-color .3s,background .3s,box-shadow .3s}
+.rk-pole textarea{min-height:130px;resize:vertical}
+.rk-pole label{position:absolute;left:17px;top:17px;font:500 15px Inter;color:rgba(255,255,255,.55);pointer-events:none;transform-origin:0 0;transition:transform .3s cubic-bezier(.2,.8,.2,1),color .3s}
+.rk-pole input:focus,.rk-pole textarea:focus{border-color:var(--m);background:rgba(255,255,255,.09);box-shadow:0 0 0 5px rgba(159,232,212,.14),0 20px 40px rgba(0,0,0,.25)}
+.rk-pole input:focus+label,.rk-pole input:not(:placeholder-shown)+label,.rk-pole textarea:focus+label,.rk-pole textarea:not(:placeholder-shown)+label{transform:translateY(-11px) scale(.72);color:var(--m)}
 .rk-form .cala{grid-column:1/-1}
-.rk-form button{grid-column:1/-1;border:0;border-radius:999px;background:#0b2e23;color:#fff;font:700 15px Inter;padding:16px;cursor:pointer;transition:background .2s}
-.rk-form button:hover{background:#1f6250}
-.rk-form .zgoda{flex-direction:row;align-items:flex-start;gap:10px;font:400 11.5px/1.5 Inter;color:#5c7067}
+.rk-zgoda{display:flex;gap:12px;font:400 12px/1.55 Inter;color:rgba(255,255,255,.65)}
+.rk-zgoda input{accent-color:#9FE8D4;width:18px;height:18px;flex:0 0 18px;margin-top:1px}
+.rk-wyslij{grid-column:1/-1;position:relative;overflow:hidden;border:0;border-radius:999px;background:var(--m);color:#061a14;font:700 16px Inter;padding:18px;cursor:pointer;transition:transform .3s}
+.rk-wyslij::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:rkblysk 3.4s infinite}
+@keyframes rkblysk{0%,60%{left:-60%}100%{left:130%}}
+.rk-wyslij:hover{transform:translateY(-2px)}
+
+/* wejścia sekcji */
+.rk-wej{opacity:0;transform:translateY(40px);transition:opacity .9s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.rk-wej.gra{opacity:1;transform:none}
 
 @media (max-width:1024px){
- .rk-hero-in{grid-template-columns:1fr;gap:40px}
- .rk-rafal{max-width:360px;margin:0 auto;--ry:0deg;--rx:0deg}
- .rk-karty{grid-template-columns:1fr}.rk-karta{height:290px}
- .rk-form-in{grid-template-columns:1fr}
+ .rk-hero-in{grid-template-columns:1fr}
+ .rk-wiz{max-width:440px;width:100%;margin:0 auto}
+ .rk-jesli-in{grid-template-columns:1fr;gap:40px}
+ .rk-foto{max-width:320px;margin:0 auto;width:100%}
 }
 @media (max-width:767px){
- .rk-hero{padding:100px 16px 70px;min-height:auto}
- .rk-kafle{grid-template-columns:1fr;gap:12px}
- .rk-kafel{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:14px;padding:16px}
- .rk-kafel .rk-ik{margin:0}
- .rk-kafel b{font-size:18px}
- .rk-kafel>span:last-child{flex-basis:100%}
- .rk-kafel b{font-size:17px;word-break:break-all}
- .rk-rafal{max-width:280px}
- .rk-podpis{left:-10px;bottom:18px}.rk-ocena{right:-8px}
- .rk-temat{padding:80px 16px 60px}
- .rk-pano{padding:20px 16px 80px}.rk-ekran{aspect-ratio:4/5}
- .rk-form-sek{padding:70px 16px}.rk-form{grid-template-columns:1fr;padding:22px}
+ .rk-hero{padding:96px 16px 70px;min-height:auto}
+ .rk-hero::after{background:linear-gradient(180deg,rgba(6,26,20,.85) 0%,rgba(6,26,20,.5) 45%,rgba(6,26,20,.85) 100%)}
+ .rk-mapa{inset:0 -40% 0 -10%;transform:none}
+ .rk-miasto text{display:none}
+ .rk-dane{font-size:15px}
+ .rk-wiz-str{padding:22px}
+ .rk-logo b{width:42px;height:42px;font-size:19px}.rk-logo span{font-size:15px}
+ .rk-wiz-tyl a{font-size:22px;margin-bottom:8px}.rk-wiz-tyl a.mail{font-size:15px}
+ .rk-jesli{padding:80px 16px}
+ .rk-lista{padding-left:32px}.rk-lista li::before{left:-31px}.rk-lista::before,.rk-lista::after{left:6px}
+ .rk-mag{font-size:15px;padding:12px 20px 12px 12px}
+ .rk-pano{padding:20px 16px 80px}.rk-okno{aspect-ratio:4/5}
+ .rk-asari{padding:0 16px 80px}
+ .rk-oddz{grid-template-columns:1fr;padding:24px}.rk-oddz div:last-child{text-align:left}
+ .rk-mapa-ph{height:320px}
+ .rk-form-sek{padding:80px 16px}.rk-form{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){
- .rk *{animation:none!important;transition:none!important}
- .rk-hero h1 .ln>span,.rk-lead,.rk-kafel,.rk-rafal,.rk-karta{opacity:1!important;transform:none!important}
- .rk-ekran{transform:none!important}
+ .rk *,.rk *::before,.rk *::after{animation:none!important;transition:none!important}
+ .rk-lit,.rk-dane>*,.rk-wiz,.rk-lista li,.rk-stopka,.rk-oddz,.rk-wej{opacity:1!important;filter:none!important;transform:none!important}
+ .rk-foto,.rk-okno{clip-path:none!important}.rk-linia{stroke-dashoffset:0}.rk-miasto circle{transform:none}.rk-miasto text{opacity:1}
 }
-/* ===== KONTAKT RM: koniec ===== */
+/* ===== KONTAKT RM v2: koniec ===== */
 body{margin:0}
 .makieta-info{position:fixed;right:10px;bottom:10px;z-index:99;background:#fff;color:#0b2e23;font:600 11px Inter;padding:6px 10px;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 </style>
 </head>
 <body>
-<div class="makieta-info">Kontakt · podgląd</div>
+<div class="makieta-info">Kontakt · podgląd v2</div>
 <div class="rk" id="rk">
 
-<!-- ================= HERO ================= -->
+<!-- ================= HERO: mapa zasięgu + wizytówka ================= -->
 <section class="rk-hero" id="rkHero">
- <video class="rk-tlo" muted autoplay playsinline loop preload="metadata" poster="https://rmnieruchomosci.pl/wp-content/uploads/2026/12/rm-glowna-hero-elblag-desktop.jpg"
-  data-desktop="https://rmnieruchomosci.pl/wp-content/uploads/2026/12/rm-glowna-hero-elblag-desktop.mp4" data-mobile="https://rmnieruchomosci.pl/wp-content/uploads/2026/12/rm-glowna-hero-elblag-mobile.mp4"
-  data-poster-mobile="https://rmnieruchomosci.pl/wp-content/uploads/2026/12/rm-glowna-hero-elblag-mobile.jpg" aria-hidden="true"></video>
+ <div class="rk-mapa" id="rkMapa" aria-hidden="true">
+  <svg viewBox="0 0 1000 680" preserveAspectRatio="xMidYMid slice">
+   <defs>
+    <pattern id="rkKr" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#9FE8D4"/></pattern>
+    <radialGradient id="rkWoda"><stop offset="0" stop-color="#2f8a6e"/><stop offset="1" stop-color="#2f8a6e" stop-opacity="0"/></radialGradient>
+   </defs>
+   <rect class="rk-kropki" width="1000" height="680" fill="url(#rkKr)"/>
+   <ellipse class="rk-zalew" cx="690" cy="95" rx="300" ry="60" transform="rotate(-14 690 95)"/>
+   <g id="rkLinie"></g>
+   <g id="rkMiasta"></g>
+   <circle class="rk-sygnal" cx="569" cy="333" r="12"/><circle class="rk-sygnal" cx="569" cy="333" r="12"/><circle class="rk-sygnal" cx="569" cy="333" r="12"/>
+   <circle class="rk-baza" cx="569" cy="333" r="9"/>
+  </svg>
+ </div>
  <div class="rk-hero-in">
   <div>
-   <span class="rk-nad">Kontakt · Elbląg</span>
-   <h1><span class="ln"><span>Ty przynosisz adres.</span></span><span class="ln"><span class="hl">My ceny z aktów notarialnych.</span></span></h1>
-   <p class="rk-lead">Na pierwszej rozmowie pokażemy, za ile naprawdę sprzedały się mieszkania w Twojej okolicy. Nie ceny z ogłoszeń, tylko z aktów. Potem decydujesz, co dalej.</p>
-   <div class="rk-kafle">
-    <a class="rk-kafel" href="tel:+48668169986">
-     <span class="rk-ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
-     <small>Zadzwoń</small><b>668 169 986</b><span>Odbiera Rafał Lenart, Założyciel Biura.</span>
-    </a>
-    <a class="rk-kafel" href="mailto:biuro@rmnieruchomosci.pl">
-     <span class="rk-ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
-     <small>Napisz</small><b>biuro@rmnieruchomosci.pl</b><span>Wyślij zdjęcia albo numer księgi wieczystej. Przeczytamy przed rozmową.</span>
-    </a>
-    <a class="rk-kafel" href="https://www.google.com/maps/search/?api=1&amp;query=Biuro+RM+Nieruchomo%C5%9Bci+Szarych+Szereg%C3%B3w+2c+Elbl%C4%85g" target="_blank" rel="noopener">
-     <span class="rk-ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
-     <small>Przyjdź</small><b>Szarych Szeregów 2c</b><span>Umów godzinę, bo w ciągu dnia bywamy na prezentacjach.</span>
-    </a>
+   <span class="rk-nad">Biuro RM Nieruchomości</span>
+   <h1 class="rk-litery">Kontakt</h1>
+   <div class="rk-dane">
+    <a href="tel:+48668169986"><i>📞</i>668 169 986</a>
+    <a href="mailto:biuro@rmnieruchomosci.pl"><i>✉️</i>biuro@rmnieruchomosci.pl</a>
+    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Szarych+Szereg%C3%B3w+2c+Elbl%C4%85g" target="_blank" rel="noopener"><i>📍</i>Szarych Szeregów 2c, 82-300 Elbląg</a>
+   </div>
+   <p class="rk-zasieg">Elbląg, Malbork i okolice</p>
+  </div>
+  <div class="rk-wiz" id="rkWiz">
+   <div class="rk-wiz-plyw">
+    <button class="rk-wiz-karta" id="rkKarta" type="button" aria-pressed="false" aria-label="Wizytówka biura, kliknij, aby odwrócić">
+     <span class="rk-wiz-str rk-wiz-przod">
+      <span class="rk-wiz-hint">Odwróć</span>
+      <span class="rk-logo"><b>RM</b><span>Biuro<small>Nieruchomości</small></span></span>
+      <span class="rk-adr"><b>Biuro RM Nieruchomości</b><br>Szarych Szeregów 2c<br>82-300 Elbląg</span>
+     </span>
+     <span class="rk-wiz-str rk-wiz-tyl">
+      <small>Telefon</small><a href="tel:+48668169986">668 169 986</a>
+      <small>E-mail</small><a class="mail" href="mailto:biuro@rmnieruchomosci.pl">biuro@rmnieruchomosci.pl</a>
+      <span class="rk-podp">Rafał Lenart, Założyciel Biura RM Nieruchomości</span>
+     </span>
+    </button>
+   </div>
+   <div class="rk-wiz-cien"></div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= SKONTAKTUJ SIĘ, JEŚLI (teksty bez zmian) ================= -->
+<section class="rk-jesli" id="rkJesli">
+ <div class="rk-jesli-in">
+  <div class="rk-foto" id="rkFoto"><img src="https://rmnieruchomosci.pl/wp-content/uploads/2026/09/hf_20260823_120911_2ab5a759-0f80-414c-9806-05bcdc08dcf6-768x1358.jpg" alt="RM Nieruchomości Elbląg i okolice" decoding="async"></div>
+  <div>
+   <span class="rk-nad">Strategia. Negocjacje. Wynik.</span>
+   <h2 class="rk-litery">Skontaktuj się z nami, jeśli:</h2>
+   <ul class="rk-lista" id="rkLista">
+    <li>Planujesz sprzedaż i oczekujesz <strong>maksymalnej ceny sprzedaży</strong> opartej na danych transakcyjnych i twardych negocjacjach. Pracujemy na wyłączność i bierzemy pełną odpowiedzialność za wynik.</li>
+    <li>Myślisz o zakupie, ale cenisz sobie <strong>strategiczną analizę, twarde liczby i bezpieczną transakcję</strong> dla Twojej rodziny, a nie presję ze strony agenta.</li>
+    <li>Oczekujesz transparentności, merytorycznej komunikacji i <strong>prowadzenia procesu od A do Z, w tym pełnego wsparcia naszego eksperta w uzyskaniu najkorzystniejszego kredytu</strong>.</li>
+   </ul>
+   <div class="rk-stopka" id="rkStopka">Zacznijmy od rozmowy. Powiemy Ci szczerze, jak wygląda Twoja sytuacja w świetle aktualnych transakcji w okolicy.<br>
+    <a class="rk-mag" id="rkMag" href="tel:668169986"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i>Zadzwoń bezpośrednio: 668 169 986</a>
    </div>
   </div>
-  <div class="rk-rafal" id="rkRafal">
-   <div class="rk-rafal-foto"><img src="https://rmnieruchomosci.pl/wp-content/uploads/2026/09/hf_20260823_120911_2ab5a759-0f80-414c-9806-05bcdc08dcf6-768x1358.jpg" alt="Rafał Lenart, Założyciel Biura RM Nieruchomości" decoding="async"></div>
-   <span class="rk-ocena"><i>★★★★★</i> 5,0 · 65 opinii Google</span>
-   <div class="rk-podpis"><b>Rafał Lenart</b><span>Założyciel Biura RM Nieruchomości, agent nieruchomości, inwestor</span></div>
-  </div>
  </div>
 </section>
 
-<!-- ================= Z CZYM PRZYCHODZISZ ================= -->
-<section class="rk-temat" id="rkTemat">
- <div class="rk-glowa"><div><span class="rk-nad">Z czym przychodzisz?</span><h2>Każda rozmowa zaczyna się od innego pytania.</h2></div><p>Kliknij kartę. Z tyłu jest to, co dostaniesz na pierwszym spotkaniu.</p></div>
- <div class="rk-karty">
-  <button class="rk-karta" type="button" aria-expanded="false"><span class="rk-srodek">
-   <span class="rk-przod"><span class="rk-lab">Sprzedaję<i class="rk-plus"></i></span><b>Najpierw liczby. Cena w ogłoszeniu na końcu.</b><small>Kliknij, aby odwrócić</small><span class="rk-nr">01</span></span>
-   <span class="rk-tyl"><span class="rk-lab">Sprzedaję</span><p>Ceny transakcyjne z Twojej okolicy, plan sprzedaży i lista rzeczy do zrobienia przed zdjęciami. Pracujemy na wyłączność, więc za wynik odpowiadamy my.</p><a class="rk-cta" href="https://rmnieruchomosci.pl/wycena-nieruchomosci/">Zamów wycenę <span>→</span></a></span>
-  </span></button>
-  <button class="rk-karta" type="button" aria-expanded="false"><span class="rk-srodek">
-   <span class="rk-przod"><span class="rk-lab">Kupuję<i class="rk-plus"></i></span><b>Sprawdzimy księgę wieczystą, zanim wpłacisz zadatek.</b><small>Kliknij, aby odwrócić</small><span class="rk-nr">02</span></span>
-   <span class="rk-tyl"><span class="rk-lab">Kupuję</span><p>Powiemy, ile realnie płaci się za podobne mieszkania, i dopilnujemy dokumentów. Część ofert trafia do naszych kupujących, zanim pojawi się na portalach.</p><a class="rk-cta" href="https://rmnieruchomosci.pl/formularze/zlec-poszukiwanie/">Zleć poszukiwanie <span>→</span></a></span>
-  </span></button>
-  <button class="rk-karta" type="button" aria-expanded="false"><span class="rk-srodek">
-   <span class="rk-przod"><span class="rk-lab">Kredyt<i class="rk-plus"></i></span><b>Zdolność sprawdź, zanim zakochasz się w mieszkaniu.</b><small>Kliknij, aby odwrócić</small><span class="rk-nr">03</span></span>
-   <span class="rk-tyl"><span class="rk-lab">Kredyt</span><p>Współpracujemy z ekspertką kredytową. Porówna oferty banków i poprowadzi wniosek od pierwszej rozmowy do umowy kredytowej.</p><a class="rk-cta" href="https://rmnieruchomosci.pl/partnerzy/#kalkulator">Oszacuj zdolność <span>→</span></a></span>
-  </span></button>
- </div>
-</section>
-
-<!-- ================= PANORAMA BIURA ================= -->
+<!-- ================= PANORAMA (otwiera się kołem przy przewijaniu) ================= -->
 <section class="rk-pano" id="rkPano">
- <div class="rk-glowa"><div><span class="rk-nad">Okolica w 360°</span><h2>Sprawdź dojazd, zanim wyjedziesz z domu.</h2></div><p>Panorama 360° spod biura. Kliknij i przeciągnij palcem albo myszką.</p></div>
- <div class="rk-scena"><div class="rk-ekran" id="rkEkran">
+ <div class="rk-pano-glowa rk-wej"><div><span class="rk-nad">360°</span><h2 class="rk-litery">Panorama 360 Biura RM Nieruchomości</h2></div><p>Kliknij i przeciągnij, żeby się rozejrzeć.</p></div>
+ <div class="rk-okno" id="rkOkno">
   <iframe src="https://sb360.online/yfvkks" title="Panorama 360 Biura RM Nieruchomości" loading="lazy" allow="fullscreen; accelerometer; gyroscope; xr-spatial-tracking" allowfullscreen></iframe>
- </div></div>
- <div class="rk-adres">
-  <a class="rk-chip" href="https://www.google.com/maps/dir/?api=1&amp;destination=Szarych+Szereg%C3%B3w+2c+Elbl%C4%85g" target="_blank" rel="noopener">📍 Wyznacz trasę</a>
-  <a class="rk-chip" href="tel:+48668169986">📞 668 169 986</a>
-  <a class="rk-chip" href="mailto:biuro@rmnieruchomosci.pl">✉️ biuro@rmnieruchomosci.pl</a>
+  <span class="rk-okno-znak">360°</span>
  </div>
 </section>
 
-<!-- ================= FORMULARZ (tylko podgląd) ================= -->
-<section class="rk-form-sek makieta-formularz">
- <div class="rk-form-in">
-  <div><span class="rk-nad">Formularz</span><h2>Wolisz napisać? Zaproponuj termin.</h2><p>Zostaw numer i dzień, który Ci pasuje. Oddzwonimy i potwierdzimy godzinę.</p></div>
-  <form class="rk-form" onsubmit="return false">
-   <label>Imię<input></label><label>Nazwisko<input></label>
-   <label>E-mail<input type="email"></label><label>Telefon<input type="tel"></label>
-   <label class="cala">Wiadomość<textarea rows="4"></textarea></label>
-   <label>Data spotkania<input type="date"></label><label>Godzina<input type="time"></label>
-   <label class="zgoda cala"><input type="checkbox"> Zgody RODO jak w obecnym formularzu ASARI (bez zmian treści).</label>
-   <button type="submit">Wyślij</button>
-  </form>
- </div>
+<!-- ================= PODGLĄD części z szablonu ASARI ================= -->
+<section class="rk-asari" id="rkAsari">
+ <div class="rk-oddz"><div><b>Biuro RM Nieruchomości</b><p>Szarych Szeregów 2c<br>82-300 Elbląg</p></div><div>668169986<br>biuro@rmnieruchomosci.pl</div></div>
+ <div class="rk-mapa-ph rk-wej">Tu zostaje mapa z ASARI (zaokrąglona, z cieniem, w kolorach marki)</div>
+</section>
+<section class="rk-form-sek" id="rkForm">
+ <h4>Formularz kontaktowy</h4>
+ <h2 class="rk-litery">Umów się z nami na spotkanie</h2>
+ <form class="rk-form" onsubmit="return false">
+  <div class="rk-pole"><input id="f1" placeholder=" "><label for="f1">Imię</label></div>
+  <div class="rk-pole"><input id="f2" placeholder=" "><label for="f2">Nazwisko</label></div>
+  <div class="rk-pole"><input id="f3" type="email" placeholder=" "><label for="f3">E-mail</label></div>
+  <div class="rk-pole"><input id="f4" type="tel" placeholder=" "><label for="f4">Telefon</label></div>
+  <div class="rk-pole cala"><textarea id="f5" placeholder=" "></textarea><label for="f5">Wiadomość</label></div>
+  <div class="rk-pole"><input id="f6" placeholder=" "><label for="f6">Zaproponuj datę spotkania</label></div>
+  <div class="rk-pole"><input id="f7" placeholder=" "><label for="f7">Godzina</label></div>
+  <label class="rk-zgoda cala"><input type="checkbox"> Zgody RODO z obecnego formularza ASARI, treść bez zmian.</label>
+  <button class="rk-wyslij" type="submit">Wyślij</button>
+ </form>
 </section>
 
 </div>
 <script>
 (function(){
-var D=document,W=window,spokoj=W.matchMedia('(prefers-reduced-motion: reduce)').matches,telefon=W.matchMedia('(max-width: 767px)').matches;
+var D=document,W=window,spokoj=W.matchMedia('(prefers-reduced-motion: reduce)').matches,mysz=W.matchMedia('(hover: hover) and (pointer: fine)').matches;
 function kl(x,a,b){return Math.max(a,Math.min(b,x))}
-function powtarzaj(el,wej,wyj){if(!('IntersectionObserver' in W)){el.classList.add('gra');return}
- new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(e.intersectionRatio>=0.2){if(!el.classList.contains('gra')){el.classList.add('gra');if(wej){wej()}}}}else{el.classList.remove('gra');if(wyj){wyj()}}})},{threshold:[0,0.2]}).observe(el)}
+function powtarzaj(el,wej,wyj,prog){if(!el){return}if(!('IntersectionObserver' in W)){el.classList.add('gra');if(wej){wej()}return}var p=prog||0.2;
+ new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(e.intersectionRatio>=p){if(!el.classList.contains('gra')){el.classList.add('gra');if(wej){wej()}}}}else{el.classList.remove('gra');if(wyj){wyj()}}})},{threshold:[0,p]}).observe(el)}
 
-/* hero: film znad Elbląga, pauza poza ekranem, start przy dotknięciu */
-var hero=D.getElementById('rkHero'),v=hero.querySelector('video');
-if(telefon){v.poster=v.dataset.posterMobile}
-function graj(){v.muted=true;var p=v.play();if(p){p.catch(function(){})}}
-if(!spokoj){v.src=telefon?v.dataset.mobile:v.dataset.desktop;graj();['touchend','click'].forEach(function(z){D.addEventListener(z,function(){if(v.paused){if(!spokoj){graj()}}},{passive:true})})}
-powtarzaj(hero,function(){if(!spokoj){graj()}},function(){v.pause()});
+/* litery nagłówków */
+D.querySelectorAll('.rk-litery').forEach(function(h){var i=0,f=D.createDocumentFragment(),tekst=h.textContent;
+ tekst.split(/(\s+)/).forEach(function(sl){if(!sl){return}if(/^\s+$/.test(sl)){f.appendChild(D.createTextNode(' '));return}
+  var w=D.createElement('span');w.style.display='inline-block';w.style.whiteSpace='nowrap';w.setAttribute('aria-hidden','true');
+  sl.split('').forEach(function(c){var s=D.createElement('span');s.className='rk-lit';s.textContent=c;s.style.setProperty('--i',i);i++;w.appendChild(s)});f.appendChild(w)});
+ h.setAttribute('aria-label',tekst);h.textContent='';h.appendChild(f)});
+powtarzaj(D.getElementById('rkPano'));powtarzaj(D.getElementById('rkForm'));powtarzaj(D.getElementById('rkAsari'),null,null,0.1);
+D.querySelectorAll('.rk-wej').forEach(function(e){powtarzaj(e)});
 
-/* kafelki i karta Rafała: pochylenie i światło za kursorem */
-function pochyl(el,sila,bazaY,bazaX){el.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse'){return}if(spokoj){return}var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;el.style.setProperty('--ry',(bazaY+(x-.5)*sila).toFixed(2)+'deg');el.style.setProperty('--rx',(bazaX-(y-.5)*sila).toFixed(2)+'deg');el.style.setProperty('--gx',(x*100).toFixed(1)+'%');el.style.setProperty('--gy',(y*100).toFixed(1)+'%')});
- el.addEventListener('pointerleave',function(){el.style.removeProperty('--ry');el.style.removeProperty('--rx')})}
-D.querySelectorAll('.rk-kafel').forEach(function(k){pochyl(k,18,0,0)});
-if(!telefon){pochyl(D.getElementById('rkRafal'),16,-10,4)}
+/* HERO: linie z Elbląga do miast, które obsługujemy */
+var M=[['Malbork',325,469],['Nowy Dwór Gd.',378,269],['Tolkmicko',652,146],['Frombork',755,105],['Braniewo',849,79],['Pasłęk',740,443],['Morąg',919,605],['Gdańsk',64,111]];
+var NS='http://www.w3.org/2000/svg',gL=D.getElementById('rkLinie'),gM=D.getElementById('rkMiasta'),E=[569,333];
+M.forEach(function(m,i){var mx=(E[0]+m[1])/2,my=(E[1]+m[2])/2-Math.abs(m[1]-E[0])*.18-40;
+ var p=D.createElementNS(NS,'path');p.setAttribute('d','M'+E[0]+' '+E[1]+' Q'+mx+' '+my+' '+m[1]+' '+m[2]);p.setAttribute('class','rk-linia');gL.appendChild(p);
+ var d=Math.ceil(p.getTotalLength());p.style.setProperty('--d',d);p.style.transitionDelay=(0.4+i*0.14)+'s';
+ var g=D.createElementNS(NS,'g');g.setAttribute('class','rk-miasto');
+ var c=D.createElementNS(NS,'circle');c.setAttribute('cx',m[1]);c.setAttribute('cy',m[2]);c.setAttribute('r',5);c.style.transitionDelay=(1.4+i*0.14)+'s';
+ var t=D.createElementNS(NS,'text');t.setAttribute('x',m[1]+10);t.setAttribute('y',m[2]+5);t.textContent=m[0];t.style.transitionDelay=(1.5+i*0.14)+'s';
+ g.appendChild(c);g.appendChild(t);gM.appendChild(g)});
+var hero=D.getElementById('rkHero'),mapa=D.getElementById('rkMapa'),karta=D.getElementById('rkKarta');
+powtarzaj(hero,null,null,0.15);
+if(mysz){if(!spokoj){hero.addEventListener('pointermove',function(e){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;mapa.style.setProperty('--mx',(-x*30).toFixed(1)+'px');mapa.style.setProperty('--my',(-y*22).toFixed(1)+'px')})}}
 
-/* karty: odwracanie, pochylenie za kursorem */
-var temat=D.getElementById('rkTemat');powtarzaj(temat,null,function(){temat.querySelectorAll('.rk-karta').forEach(function(k){k.setAttribute('aria-expanded','false')})});
-temat.querySelectorAll('.rk-karta').forEach(function(k){
- k.addEventListener('click',function(e){if(e.target.closest('.rk-cta')){return}k.setAttribute('aria-expanded',k.getAttribute('aria-expanded')==='true'?'false':'true')});
- k.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse'){return}if(spokoj){return}var r=k.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;k.style.setProperty('--ry',(x*16).toFixed(2)+'deg');k.style.setProperty('--rx',(-y*12).toFixed(2)+'deg')});
- k.addEventListener('pointerleave',function(){k.style.setProperty('--ry','0deg');k.style.setProperty('--rx','0deg')});
-});
+/* wizytówka: pochylenie i błysk za kursorem, odwracanie kliknięciem, raz sama się odwraca */
+karta.addEventListener('click',function(e){if(e.target.closest('a')){return}karta.setAttribute('aria-pressed',karta.getAttribute('aria-pressed')==='true'?'false':'true');karta._ruszona=true});
+if(!spokoj){
+ karta.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse'){return}var r=karta.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;karta.style.setProperty('--ry',(-16+(x-.5)*30).toFixed(1)+'deg');karta.style.setProperty('--rx',(8-(y-.5)*22).toFixed(1)+'deg');karta.querySelectorAll('.rk-wiz-str').forEach(function(s){s.style.setProperty('--gl',(x*100).toFixed(0)+'%')})});
+ karta.addEventListener('pointerleave',function(){karta.style.removeProperty('--ry');karta.style.removeProperty('--rx')});
+ setTimeout(function(){if(!karta._ruszona){karta.setAttribute('aria-pressed','true');setTimeout(function(){if(!karta._ruszona){karta.setAttribute('aria-pressed','false')}},2600)}},3200);
+}
 
-/* panorama: ekran kładzie się płasko na środku ekranu, iframe dopiero po kliknięciu */
-var ek=D.getElementById('rkEkran');
-ek.addEventListener('pointerdown',function(){ek.style.setProperty('--pr','0deg');ek.style.setProperty('--ps','1');ek.dataset.plasko='1'});
-var czeka=false;
-function klatka(){czeka=false;if(spokoj){return}if(ek.dataset.plasko){return}var r=ek.getBoundingClientRect();if(r.bottom<0){return}if(r.top>innerHeight){return}var c=(r.top+r.height/2-innerHeight/2)/innerHeight;ek.style.setProperty('--pr',kl(c*46,0,30).toFixed(2)+'deg');ek.style.setProperty('--ps',(1-Math.min(.08,Math.abs(c)*.12)).toFixed(3))}
+/* SKONTAKTUJ SIĘ: zdjęcie odsłania się, lista zapala się po kolei wraz z linią, przycisk przyciąga się do kursora */
+var foto=D.getElementById('rkFoto'),lista=D.getElementById('rkLista'),LI=[].slice.call(lista.children),stopka=D.getElementById('rkStopka'),mag=D.getElementById('rkMag');
+powtarzaj(D.getElementById('rkJesli'),null,null,0.15);
+if(mysz){if(!spokoj){mag.addEventListener('pointermove',function(e){var r=mag.getBoundingClientRect(),x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2);mag.style.setProperty('--bx',(x*.25).toFixed(1)+'px');mag.style.setProperty('--by',(y*.35).toFixed(1)+'px')});mag.addEventListener('pointerleave',function(){mag.style.setProperty('--bx','0px');mag.style.setProperty('--by','0px')})}}
+
+/* przewijanie: linia listy, paralaksa zdjęcia, koło panoramy (nic nie jest przypięte) */
+var okno=D.getElementById('rkOkno'),czeka=false;
+function klatka(){czeka=false;var vh=innerHeight;
+ var r=lista.getBoundingClientRect(),p=spokoj?1:kl((vh*.8-r.top)/r.height,0,1);lista.style.setProperty('--lp',p.toFixed(3));
+ LI.forEach(function(li,i){li.classList.toggle('on',p>=(i/LI.length)+0.02)});stopka.classList.toggle('on',p>=0.95);
+ if(spokoj){return}
+ var fr=foto.getBoundingClientRect();if(fr.bottom>0){if(fr.top<vh){foto.style.setProperty('--par',(((fr.top+fr.height/2)-vh/2)*-.08).toFixed(1)+'px')}}
+ var o=okno.getBoundingClientRect();
+ if(o.bottom>0){if(o.top<vh){var q=kl((vh-o.top)/(vh*.85),0,1),e=1-Math.pow(1-q,3);okno.style.setProperty('--kr',(12+e*64).toFixed(1)+'%');okno.style.setProperty('--zo',(1-kl((q-.55)/.3,0,1)).toFixed(2));okno.style.clipPath=q>=1?'none':''}}
+}
 W.addEventListener('scroll',function(){if(!czeka){czeka=true;requestAnimationFrame(klatka)}},{passive:true});W.addEventListener('resize',klatka);klatka();
 })();
 </script>
